@@ -1,0 +1,65 @@
+name: Refresh MIC numbering data
+
+on:
+  schedule:
+    - cron: '23 0 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: mic-numbering-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/requirements.txt
+      - run: python scripts/update-data.py
+      - run: python tests/check.py
+      - name: Open or update the review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet; then
+            exit 0
+          fi
+
+          branch=automation/mic-numbering-data
+          previous="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          existing="$(gh pr list --head "$branch" --base "$BASE_BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            if git diff --quiet FETCH_HEAD; then
+              exit 0
+            fi
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sources.json java/src/main/resources/moshimoshi nodejs python/src/moshimoshi
+          git commit -m "Refresh MIC numbering data"
+          git push "--force-with-lease=refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
+
+          if [ -z "$existing" ]; then
+            gh pr create --head "$branch" --base "$BASE_BRANCH" \
+              --title "Refresh MIC numbering data" \
+              --body "Regenerated the bundled numbering tables from MIC sources. The shared Java, Node.js and Python tests passed. See data/sources.json for source URLs, snapshot dates, row counts and hashes."
+          fi

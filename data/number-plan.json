@@ -1,0 +1,11 @@
+{
+  "url": "https://www.soumu.go.jp/main_content/001063077.pdf",
+  "sha256": "d46db8e94ed650e89a4f60bcc517b88c9cecf1e4886b6a0f7f01bbace2c904b7",
+  "rules": [
+    {"prefixes": ["050"], "nextDigit": "123456789", "type": "ip_phone", "groups": [3, 4, 4], "international": true, "section": "第2 特定IP電話番号"},
+    {"prefixes": ["060", "070", "080", "090"], "nextDigit": "123456789", "type": "mobile", "groups": [3, 4, 4], "international": true, "section": "第2 音声伝送携帯電話番号"},
+    {"prefixes": ["0120"], "type": "toll_free", "groups": [4, 3, 3], "international": false, "section": "別表第2 着信課金機能"},
+    {"prefixes": ["0800"], "type": "toll_free", "groups": [4, 3, 4], "international": false, "section": "別表第2 着信課金機能"},
+    {"prefixes": ["0570"], "type": "unified_number", "groups": [4, 3, 3], "international": false, "section": "別表第2 統一番号機能"}
+  ]
+}

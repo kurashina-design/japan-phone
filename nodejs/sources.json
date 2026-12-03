@@ -1,0 +1,74 @@
+{
+  "numberPlan": {
+    "url": "https://www.soumu.go.jp/main_content/001063077.pdf",
+    "sha256": "d46db8e94ed650e89a4f60bcc517b88c9cecf1e4886b6a0f7f01bbace2c904b7"
+  },
+  "fixedLine": {
+    "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/top/tel_number/number_shitei.html",
+    "files": [
+      {
+        "leadingDigit": "1",
+        "url": "https://www.soumu.go.jp/main_content/000697543.xls",
+        "asOf": "(令和６年９月１日現在)",
+        "sha256": "0a06ab45333450b0c437189b4e1e7870bfd9bd5169e9618f59b7e6d020113410",
+        "rows": 4410
+      },
+      {
+        "leadingDigit": "2",
+        "url": "https://www.soumu.go.jp/main_content/000697544.xls",
+        "asOf": "(令和７年１月１日現在)",
+        "sha256": "a3d06cb517893c329688e3166616b1922243479af767056c19f835635f434ede",
+        "rows": 5668
+      },
+      {
+        "leadingDigit": "3",
+        "url": "https://www.soumu.go.jp/main_content/000697545.xls",
+        "asOf": "(令和６年３月１日現在)",
+        "sha256": "f4641129f400ebde5309ee931194aa914044eb11736edf7c94f8badabdfbd166",
+        "rows": 3200
+      },
+      {
+        "leadingDigit": "4",
+        "url": "https://www.soumu.go.jp/main_content/000697546.xls",
+        "asOf": "(令和５年７月１日現在)",
+        "sha256": "9a254493dba2a106aa0167873a392965ba9c36ffe1fd7f081b83316f3e3c6b26",
+        "rows": 5327
+      },
+      {
+        "leadingDigit": "5",
+        "url": "https://www.soumu.go.jp/main_content/000697548.xls",
+        "asOf": "(令和５年７月１日現在)",
+        "sha256": "d6f26a74c3900dc920f0010469c1f90913e52f405f3b513cb240ac24adbb7855",
+        "rows": 5299
+      },
+      {
+        "leadingDigit": "6",
+        "url": "https://www.soumu.go.jp/main_content/000697549.xls",
+        "asOf": "(令和５年７月１日現在)",
+        "sha256": "9776aaee6ce4e5616cf0a732e31b7ce5fd5bd01c45b495d01885ddfdee6c462c",
+        "rows": 2700
+      },
+      {
+        "leadingDigit": "7",
+        "url": "https://www.soumu.go.jp/main_content/000697550.xls",
+        "asOf": "(令和５年７月１日現在)",
+        "sha256": "ac4f2b6b1ec1cd197da7099b39ff561d7648a9c05998283dc7cb80054866c579",
+        "rows": 5544
+      },
+      {
+        "leadingDigit": "8",
+        "url": "https://www.soumu.go.jp/main_content/000697551.xls",
+        "asOf": "(令和５年７月１日現在)",
+        "sha256": "68c4253f8e820b0258fe8e8532dd33d1f2e0fa3ad64de50a9bc4636979781b40",
+        "rows": 4519
+      },
+      {
+        "leadingDigit": "9",
+        "url": "https://www.soumu.go.jp/main_content/001090880.xls",
+        "asOf": "(令和８年９月１日現在)",
+        "sha256": "ca428b1e794214843b2b5f5df997c588e28985788d1a92a19f5aa65f8dfb3520",
+        "rows": 5320
+      }
+    ]
+  }
+}
