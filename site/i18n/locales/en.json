@@ -77,9 +77,8 @@
   },
   "examples": {
     "title": "Examples",
-    "description": "Working demos with their source, and the same task in Node.js, Python, and Java. Every demo runs in your browser on the table bundled with the library.",
+    "description": "The same task in Node.js, Python, and Java, with its output. Each example also has a demo you can try in your browser, running on the table bundled with the library.",
     "tryIt": "Try it",
-    "source": "Source",
     "categories": {
       "forms": "Forms",
       "text": "Finding numbers in text",

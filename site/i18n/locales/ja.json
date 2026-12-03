@@ -77,9 +77,8 @@
   },
   "examples": {
     "title": "使用例",
-    "description": "動くデモとそのソース、そして同じ処理の Node.js・Python・Java のコードです。どのデモも、ライブラリに同梱された番号表を使ってブラウザの中で動きます。",
+    "description": "同じ処理を Node.js・Python・Java で書いたコードと、その出力です。どの例にも、ブラウザで試せるデモがあります。デモはライブラリに同梱された番号表を使って動きます。",
     "tryIt": "試す",
-    "source": "ソース",
     "categories": {
       "forms": "フォーム",
       "text": "文章から拾う",
