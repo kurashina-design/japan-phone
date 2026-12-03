@@ -6,5 +6,5 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "exports": { "types": "./index.d.ts", "default": "./index.js" },
-  "files": ["index.js", "index.d.ts", "numbers.tsv", "NOTICE", "sources.json"]
+  "files": ["index.js", "core.js", "index.d.ts", "numbers.tsv", "NOTICE", "sources.json"]
 }

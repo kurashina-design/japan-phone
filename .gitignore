@@ -6,3 +6,10 @@ dist/
 target/
 node_modules/
 *.tgz
+
+# Webサイト（site/）の依存関係・生成物
+/site/node_modules/
+/site/.nuxt/
+/site/.output/
+/site/.data/
+/site/dist

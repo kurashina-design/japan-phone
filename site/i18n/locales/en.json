@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "docs": "Docs",
+    "examples": "Examples",
+    "github": "GitHub repository",
+    "language": "日本語",
+    "languageLabel": "Switch to Japanese"
+  },
+  "hero": {
+    "badge": "By Kurashina Design · MIT License",
+    "title": "Japanese phone numbers, checked against the official tables",
+    "description": "Validate, format, and find Japanese phone numbers using only the numbering plan and the tables of the Ministry of Internal Affairs and Communications. Node.js, Python, and Java return the same results, offline.",
+    "examples": "See the examples",
+    "start": "Get started",
+    "demoTitle": "Paste anything",
+    "demoHint": "Try kanji digits, labels like TEL:, or a whole message with several numbers.",
+    "demoPlaceholder": "A phone number, or text with phone numbers",
+    "normalize": "normalize",
+    "extract": "extract",
+    "invalid": "Not a single valid number",
+    "none": "No phone numbers found."
+  },
+  "stats": {
+    "blocks": "Fixed-line blocks",
+    "types": "Number types",
+    "languages": "Languages, same results",
+    "asOf": "Data as of",
+    "asOfValue": "2026-11-01"
+  },
+  "features": {
+    "title": "Why moshimoshi",
+    "plan": {
+      "title": "Strict, by the numbering plan",
+      "description": "03-1234-5678 is invalid: a local exchange code never starts with 1. Blocks missing from the MIC tables are invalid too."
+    },
+    "japanese": {
+      "title": "Reads Japanese as written",
+      "description": "Full-width digits, kanji digits like 〇九〇, labels like TEL：, and notes like （代表） or 内線."
+    },
+    "extract": {
+      "title": "Finds numbers in text",
+      "description": "extract picks every phone number out of messages, pages, and business cards, and skips digit strings that are not phone numbers."
+    },
+    "noguess": {
+      "title": "Never guesses",
+      "description": "normalize rejects 090--1234-5678 and 090-ABCD-5678 instead of repairing them, so forms can ask the user."
+    },
+    "sources": {
+      "title": "Traceable sources",
+      "description": "The table is generated from the MIC files, and the URL, date, and SHA-256 of each file ship with every package."
+    },
+    "languages": {
+      "title": "Node.js, Python, Java",
+      "description": "One table and one set of tests for all three. No network access and no runtime dependencies."
+    }
+  },
+  "home": {
+    "examples": {
+      "title": "Examples for real forms, text, and data",
+      "description": "Every example runs on this site, and each one comes in Node.js, Python, and Java with the same output.",
+      "link": "All examples",
+      "count": "{count} examples"
+    },
+    "compare": {
+      "title": "Compared with libphonenumber",
+      "description": "The same formatting for every block, with stricter validity and better reading of Japanese text.",
+      "link": "See the comparison"
+    }
+  },
+  "install": {
+    "title": "Install"
+  },
+  "brand": {
+    "title": "Made by Kurashina Design",
+    "description": "moshimoshi is designed, built, and maintained by Kurashina Design. The code is under the MIT License. The bundled data was derived from MIC sources.",
+    "link": "Kurashina Design on GitHub"
+  },
+  "examples": {
+    "title": "Examples",
+    "description": "Working demos with their source, and the same task in Node.js, Python, and Java. Every demo runs in your browser on the table bundled with the library.",
+    "tryIt": "Try it",
+    "source": "Source",
+    "categories": {
+      "forms": "Forms",
+      "text": "Finding numbers in text",
+      "data": "Data and storage",
+      "rules": "Validity rules"
+    },
+    "categoryDescriptions": {
+      "forms": "Input fields: validate, accept pasted text, check the type, link.",
+      "text": "Pick phone numbers out of messages, pages, and business cards.",
+      "data": "Clean, deduplicate, count, and convert stored numbers.",
+      "rules": "Which numbers moshimoshi rejects, and why."
+    }
+  },
+  "demo": {
+    "state": "Returned values"
+  },
+  "docs": {
+    "toc": "On this page"
+  },
+  "footer": {
+    "by": "Made by",
+    "copyright": "© 2026 Kurashina Design · Code: MIT",
+    "attribution": "Source: MIC numbering plan and assignment tables (processed by Kurashina Design for moshimoshi)",
+    "builtWith": "Built with {nuxt}, {ui}, and {content}."
+  },
+  "notFound": "Page not found",
+  "types": {
+    "fixed_line": "Fixed line",
+    "mobile": "Mobile",
+    "ip_phone": "IP phone (050)",
+    "toll_free": "Toll-free",
+    "unified_number": "Unified number (0570)"
+  }
+}

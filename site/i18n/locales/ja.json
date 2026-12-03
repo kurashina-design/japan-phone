@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "docs": "ドキュメント",
+    "examples": "使用例",
+    "github": "GitHub リポジトリ",
+    "language": "English",
+    "languageLabel": "英語に切り替える"
+  },
+  "hero": {
+    "badge": "Kurashina Design · MIT License",
+    "title": "日本の電話番号を、総務省の表どおりに",
+    "description": "総務省の番号計画と市内局番の表だけを根拠に、日本の電話番号を判定し、整形し、文章から拾います。Node.js・Python・Java が、オフラインで同じ結果を返します。",
+    "examples": "使用例を見る",
+    "start": "はじめる",
+    "demoTitle": "何でも貼り付けてみる",
+    "demoHint": "漢数字、TEL: のようなラベル、番号がいくつも入った文章を試してください。",
+    "demoPlaceholder": "電話番号、または電話番号を含む文章",
+    "normalize": "normalize",
+    "extract": "extract",
+    "invalid": "1つの妥当な番号ではありません",
+    "none": "電話番号は見つかりません。"
+  },
+  "stats": {
+    "blocks": "固定電話の番号帯",
+    "types": "番号の種別",
+    "languages": "言語で同じ結果",
+    "asOf": "データの基準日",
+    "asOfValue": "2026-11-01"
+  },
+  "features": {
+    "title": "moshimoshi を選ぶ理由",
+    "plan": {
+      "title": "番号計画どおりの厳しい判定",
+      "description": "03-1234-5678 は不正です。市内局番は 1 で始まりません。総務省の表にない番号帯も不正と判定します。"
+    },
+    "japanese": {
+      "title": "日本語の書き方をそのまま読む",
+      "description": "全角数字、〇九〇 のような漢数字、TEL： のようなラベル、（代表）や内線の注記を読みます。"
+    },
+    "extract": {
+      "title": "文章から番号を拾う",
+      "description": "extract は、問い合わせ文、Web ページ、名刺から電話番号をすべて拾い、電話番号でない数字の並びは飛ばします。"
+    },
+    "noguess": {
+      "title": "推測で直さない",
+      "description": "normalize は 090--1234-5678 や 090-ABCD-5678 を直さずに断ります。フォームは利用者に確認を求められます。"
+    },
+    "sources": {
+      "title": "出典をたどれる",
+      "description": "番号表は総務省のファイルからプログラムで作り、各ファイルの URL、日付、SHA-256 をパッケージに同梱しています。"
+    },
+    "languages": {
+      "title": "Node.js・Python・Java",
+      "description": "3つが1つの番号表と1組のテストを共有します。通信も実行時の依存もありません。"
+    }
+  },
+  "home": {
+    "examples": {
+      "title": "フォーム、文章、データのための使用例",
+      "description": "どの使用例もこのサイトで動き、Node.js・Python・Java の3言語で同じ出力になるコードが付いています。",
+      "link": "すべての使用例",
+      "count": "{count} 件の使用例"
+    },
+    "compare": {
+      "title": "libphonenumber との違い",
+      "description": "区切り方はすべての番号帯で同じ。そのうえで、妥当の判定が厳しく、日本語の文字をよく読みます。",
+      "link": "比較を見る"
+    }
+  },
+  "install": {
+    "title": "インストール"
+  },
+  "brand": {
+    "title": "Kurashina Design が開発",
+    "description": "moshimoshi は Kurashina Design が設計・開発・保守しています。コードは MIT License です。同梱データは総務省の資料を加工して作成しています。",
+    "link": "GitHub の Kurashina Design"
+  },
+  "examples": {
+    "title": "使用例",
+    "description": "動くデモとそのソース、そして同じ処理の Node.js・Python・Java のコードです。どのデモも、ライブラリに同梱された番号表を使ってブラウザの中で動きます。",
+    "tryIt": "試す",
+    "source": "ソース",
+    "categories": {
+      "forms": "フォーム",
+      "text": "文章から拾う",
+      "data": "データと保存",
+      "rules": "判定の決まり"
+    },
+    "categoryDescriptions": {
+      "forms": "入力欄：検査、貼り付けの受け付け、種別の確認、リンク。",
+      "text": "問い合わせ文、Web ページ、名刺から電話番号を拾う。",
+      "data": "保存した番号を整え、重複を除き、数え、変換する。",
+      "rules": "moshimoshi が断る番号と、その理由。"
+    }
+  },
+  "demo": {
+    "state": "返ってきた値"
+  },
+  "docs": {
+    "toc": "このページの内容"
+  },
+  "footer": {
+    "by": "開発",
+    "copyright": "© 2026 Kurashina Design · コード: MIT",
+    "attribution": "出典: 総務省「電気通信番号計画」「電気通信番号指定状況」（Kurashina Design が moshimoshi で加工）",
+    "builtWith": "{nuxt}、{ui}、{content} で作成しています。"
+  },
+  "notFound": "ページが見つかりません",
+  "types": {
+    "fixed_line": "固定電話",
+    "mobile": "携帯",
+    "ip_phone": "IP 電話（050）",
+    "toll_free": "着信課金",
+    "unified_number": "統一番号（0570）"
+  }
+}

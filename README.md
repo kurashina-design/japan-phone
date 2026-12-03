@@ -57,6 +57,8 @@ The supported types are fixed-line, voice mobile, 050 IP phone, toll-free (0120/
 
 See the [Japanese README](README.ja.md) for the exact input rules and build commands.
 
+The website in `site/` is built with Nuxt: run `cd site && npm ci && npm run dev` and open http://localhost:4900. The examples in `site/snippets/` come in Node.js, Python, and Java. `python3 scripts/site_snippets.py check` runs them, compares their output, and checks that the pages are up to date; `write` updates the pages.
+
 ## Data date
 
 The bundled data reflects the assignment status that the MIC page states as of November 1, 2026 (Reiwa 8). The date inside each table file is the last date that table changed, because MIC does not update the date of unchanged files. Some tables therefore show older dates but are current as of that day.

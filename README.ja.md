@@ -108,4 +108,6 @@ python3 -m pip wheel --no-deps ./python
 
 総務省の固定電話9表を加工し、市外局番の長さが同じ連続する接頭辞をまとめています。携帯・050・サービス番号の規則は、番号計画から [共通ルール](data/number-plan.json) に記録しています。資料別の基準日・URL・SHA-256は [出典メタデータ](data/sources.json)、利用条件は [NOTICE](NOTICE) を参照してください。
 
+Web サイト（`site/`）は Nuxt で作っています。`cd site && npm ci && npm run dev` で http://localhost:4900 に開きます。使用例の3言語のコードは `site/snippets/` にあり、`python3 scripts/site_snippets.py check` で、3言語の出力が同じことと、ページが最新であることを確かめます。コードを直したら `python3 scripts/site_snippets.py write` でページを更新します。
+
 開発時には `python3 -m pip install -r scripts/requirements.txt` の後、`python3 scripts/update-data.py` で原本を取得し、3言語の同梱データを再生成できます。GitHub Actionsは週次と手動で更新を確認し、共通テストが通ればレビュー用PRを作ります。番号計画PDFが変わった場合は更新を停止するので、告示を確認して `data/number-plan.json` を更新します。自動PRにはリポジトリで GitHub Actions にPR作成を許可する設定が必要です。
