@@ -1,10 +1,11 @@
 {
   "name": "@kurashina-design/moshimoshi",
   "version": "0.1.0",
-  "description": "Normalize Japanese phone numbers offline",
+  "description": "Normalize Japanese phone numbers offline, in Node.js and browsers",
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=22" },
+  "sideEffects": false,
   "exports": { "types": "./index.d.ts", "default": "./index.js" },
-  "files": ["index.js", "core.js", "index.d.ts", "numbers.tsv", "NOTICE", "sources.json"]
+  "files": ["index.js", "core.js", "numbers.js", "index.d.ts", "numbers.tsv", "NOTICE", "sources.json"]
 }

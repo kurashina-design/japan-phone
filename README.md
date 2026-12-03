@@ -2,7 +2,7 @@
 
 [日本語](README.ja.md)
 
-Japanese phone numbers, made simple. An offline library by Kurashina Design that validates and formats Japanese phone numbers using only the numbering plan and the fixed-line assignment tables published by the Ministry of Internal Affairs and Communications (MIC). It supports Java 8+, Node.js 22+ (ES modules with TypeScript definitions), and Python 3.11+. Each package bundles the same numbering table and has no runtime dependencies.
+Japanese phone numbers, made simple. An offline library by Kurashina Design that validates and formats Japanese phone numbers using only the numbering plan and the fixed-line assignment tables published by the Ministry of Internal Affairs and Communications (MIC). It supports Java 8+, Node.js 22+ (ES modules with TypeScript definitions; the same package also runs in browsers through a bundler such as Vite or webpack), and Python 3.11+. Each package bundles the same numbering table and has no runtime dependencies.
 
 ## Features
 
@@ -24,6 +24,8 @@ isValid("090-ABCD-5678"); // false
 extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八まで");
 // [ { national: "03-5253-8111", ... }, { national: "090-1234-5678", ... } ]
 ```
+
+The npm package is plain functions with no framework dependency. In Vue, React, or any other UI framework, call `normalize` where you derive a value from the input, such as Vue's `computed`. The table is bundled as a JavaScript module, about 14 KB gzipped.
 
 For Java, use `jp.kurashina.moshimoshi.PhoneNumbers.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:moshimoshi:0.1.0`). For Python, use `moshimoshi.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
 

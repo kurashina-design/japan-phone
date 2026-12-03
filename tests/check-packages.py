@@ -13,7 +13,7 @@ EXPECTED = ("numbers.tsv", "sources.json", "NOTICE", "LICENSE")
 def verify(path):
     if path.name.endswith(".tgz"):
         with tarfile.open(path, "r:gz") as archive:
-            for name in EXPECTED:
+            for name in EXPECTED + ("numbers.js",):
                 with archive.extractfile("package/" + name) as member:
                     assert member.read() == (ROOT / "nodejs" / name).read_bytes(), name
     else:

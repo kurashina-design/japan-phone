@@ -11,10 +11,9 @@ export default defineNuxtConfig({
   // A fixed port in this project's band (4900-4999) avoids clashes with other local projects.
   devServer: { port: 4900 },
 
-  // The site imports the library source, so every demo runs on the table bundled in this repository.
-  // moshimoshi.ts gives nodejs/core.js the same numbers.tsv that the Node.js package reads.
+  // The site imports the Node.js package's own entry, so every demo runs the code and table in this repository.
   alias: {
-    "@kurashina-design/moshimoshi": fileURLToPath(new URL("./moshimoshi.ts", import.meta.url)),
+    "@kurashina-design/moshimoshi": fileURLToPath(new URL("../nodejs/index.js", import.meta.url)),
   },
 
   app: {
@@ -38,7 +37,7 @@ export default defineNuxtConfig({
       markdown: {
         highlight: {
           theme: { default: "github-light", dark: "github-dark" },
-          langs: ["vue", "ts", "js", "python", "java", "xml", "json", "bash"],
+          langs: ["vue", "ts", "tsx", "js", "python", "java", "xml", "json", "bash"],
         },
       },
     },
@@ -50,7 +49,7 @@ export default defineNuxtConfig({
       // MDC highlights through this route. During `nuxt generate` the result is stored in the page payload.
       noApiRoute: false,
       theme: { default: "github-light", dark: "github-dark" },
-      langs: ["vue", "ts", "js", "python", "java", "xml", "json", "bash"],
+      langs: ["vue", "ts", "tsx", "js", "python", "java", "xml", "json", "bash"],
     },
   },
 

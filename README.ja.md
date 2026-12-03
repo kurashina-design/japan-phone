@@ -13,7 +13,7 @@
 
 ## 対応環境
 
-Java 8 以上、Node.js 22 以上、Python 3.11 以上。2026年12月時点でセキュリティ更新が継続している最古の系統を採用しています。Java は Oracle の延長サポートを含みます。 [Oracle](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) · [Node.js](https://github.com/nodejs/Release#release-schedule) · [Python](https://devguide.python.org/versions/)
+Java 8 以上、Node.js 22 以上、Python 3.11 以上。npm パッケージは、Vite や webpack などのバンドラーを通して、ブラウザでもそのまま動きます。2026年12月時点でセキュリティ更新が継続している最古の系統を採用しています。Java は Oracle の延長サポートを含みます。 [Oracle](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) · [Node.js](https://github.com/nodejs/Release#release-schedule) · [Python](https://devguide.python.org/versions/)
 
 ## 使い方
 
@@ -30,6 +30,8 @@ isValid("090-ABCD-5678"); // false
 extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八まで");
 // [ { national: "03-5253-8111", ... }, { national: "090-1234-5678", ... } ]
 ```
+
+npm パッケージは、フレームワークに依存しない普通の関数です。Vue や React などでは、Vue の `computed` のように、入力から値を計算する場所で `normalize` を呼びます。番号表は JavaScript のモジュールとして入っていて、圧縮後（gzip）で約 14 KB です。
 
 Python
 
