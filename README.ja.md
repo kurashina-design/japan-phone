@@ -60,6 +60,8 @@ for (NormalizedPhoneNumber number : PhoneNumbers.extract("お問い合わせは0
 }
 ```
 
+Java の `getType()` は enum の `PhoneNumberType` を返します。`toString()` は、ほかの言語と同じ `fixed_line` などの文字列です。
+
 ## libphonenumber との使い分け
 
 Google の [libphonenumber](https://github.com/google/libphonenumber) は、世界中の番号を扱う広く使われているライブラリです。日本の番号の区切り方は、moshimoshi と同じ結果になります。違いは、妥当と判定する範囲と、日本語の入力の扱いです。
@@ -103,10 +105,13 @@ libphonenumber は、Java 版 9.0.45 と libphonenumber-js 1.13.18 で、2026年
 
 ```sh
 python3 tests/check.py
+python3 tests/crosscheck.py
 mvn -f java/pom.xml package
 npm pack ./nodejs
 python3 -m pip wheel --no-deps ./python
 ```
+
+`tests/check.py` は3言語で共通のテストを、`tests/crosscheck.py` は番号表の全規則の検査と、固定シードで生成した入力での3言語の結果の突き合わせを行います。
 
 総務省の固定電話9表を加工し、市外局番の長さが同じ連続する接頭辞をまとめています。携帯・050・サービス番号の規則は、番号計画から [共通ルール](data/number-plan.json) に記録しています。資料別の基準日・URL・SHA-256は [出典メタデータ](data/sources.json)、利用条件は [NOTICE](NOTICE) を参照してください。
 

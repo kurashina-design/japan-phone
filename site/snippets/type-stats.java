@@ -10,7 +10,7 @@ String[] numbers = {
 
 Map<String, Integer> counts = new TreeMap<>();
 for (String input : numbers) {
-  String type = PhoneNumbers.normalize(input).map(NormalizedPhoneNumber::getType).orElse("invalid");
+  String type = PhoneNumbers.normalize(input).map(number -> number.getType().getValue()).orElse("invalid");
   counts.put(type, counts.getOrDefault(type, 0) + 1);
 }
 for (Map.Entry<String, Integer> count : counts.entrySet()) {

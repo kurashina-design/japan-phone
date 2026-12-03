@@ -1,4 +1,5 @@
 import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
+import jp.kurashina.moshimoshi.PhoneNumberType;
 import jp.kurashina.moshimoshi.PhoneNumbers;
 
 import java.io.BufferedReader;
@@ -26,7 +27,7 @@ public final class JavaCases {
                 if (!value.getNational().equals(fields[2])
                     || !value.getDigits().equals(fields[3])
                     || !value.getInternational().orElse("-").equals(fields[4])
-                    || !value.getType().equals(fields[5])) {
+                    || !value.getType().getValue().equals(fields[5])) {
                     throw new AssertionError("Unexpected normalization for " + input);
                 }
             }
@@ -44,7 +45,7 @@ public final class JavaCases {
             for (NormalizedPhoneNumber value : results) {
                 if (actual.length() > 0) actual.append(';');
                 actual.append(value.getNational()).append(',').append(value.getDigits()).append(',')
-                    .append(value.getInternational().orElse("-")).append(',').append(value.getType());
+                    .append(value.getInternational().orElse("-")).append(',').append(value.getType().getValue());
             }
             String expected = fields[1].equals("=") ? "" : fields[1];
             if (!actual.toString().equals(expected)) {
@@ -53,5 +54,22 @@ public final class JavaCases {
             extracted++;
         }
         System.out.println("Java: " + extracted + " extract cases passed");
+
+        // Results compare by value, print their fields, and expose the type as an enum.
+        NormalizedPhoneNumber a = PhoneNumbers.normalize("03-5253-8111").get();
+        NormalizedPhoneNumber b = PhoneNumbers.normalize("０３（５２５３）８１１１").get();
+        NormalizedPhoneNumber c = PhoneNumbers.normalize("0120-123-456").get();
+        if (!a.equals(b) || a.hashCode() != b.hashCode() || a.equals(c) || c.equals(a) || a.equals(null)) {
+            throw new AssertionError("Unexpected equality");
+        }
+        if (!a.toString().equals("NormalizedPhoneNumber{national=03-5253-8111, digits=0352538111, international=+81352538111, type=fixed_line}")
+            || !c.toString().equals("NormalizedPhoneNumber{national=0120-123-456, digits=0120123456, international=null, type=toll_free}")) {
+            throw new AssertionError("Unexpected toString: " + a + " / " + c);
+        }
+        if (a.getType() != PhoneNumberType.FIXED_LINE || c.getType() != PhoneNumberType.TOLL_FREE
+            || PhoneNumbers.normalize("090-1234-5678").get().getType() != PhoneNumberType.MOBILE) {
+            throw new AssertionError("Unexpected type");
+        }
+        System.out.println("Java: value methods passed");
     }
 }

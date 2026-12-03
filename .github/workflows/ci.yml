@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: '3.11'
       - run: python tests/check.py
+      # Rule-by-rule table check, then Python, Node.js and Java on generated inputs from a fixed seed.
+      - run: python tests/crosscheck.py
       - run: mvn -B -ntp -f java/pom.xml package
       - run: npm pack ./nodejs --pack-destination "$RUNNER_TEMP"
       - run: python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP" ./python

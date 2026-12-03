@@ -151,7 +151,7 @@ public final class PhoneNumbers {
                 String[] sizes = columns[3].split("-");
                 int[] groups = new int[sizes.length];
                 for (int i = 0; i < sizes.length; i++) groups[i] = Integer.parseInt(sizes[i]);
-                table.put(columns[1] + ":" + columns[0], new Rule(columns[2], groups, columns[4].equals("1")));
+                table.put(columns[1] + ":" + columns[0], new Rule(PhoneNumberType.fromValue(columns[2]), groups, columns[4].equals("1")));
             }
         } catch (IOException exception) {
             throw new IllegalStateException("Cannot read moshimoshi/numbers.tsv", exception);
@@ -160,11 +160,11 @@ public final class PhoneNumbers {
     }
 
     private static final class Rule {
-        final String type;
+        final PhoneNumberType type;
         final int[] groups;
         final boolean international;
 
-        Rule(String type, int[] groups, boolean international) {
+        Rule(PhoneNumberType type, int[] groups, boolean international) {
             this.type = type;
             this.groups = groups;
             this.international = international;
