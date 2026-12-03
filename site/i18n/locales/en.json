@@ -93,7 +93,67 @@
     }
   },
   "demo": {
-    "state": "Returned values"
+    "state": "Returned values",
+    "examples": {
+      "validate-input": {
+        "label": "Phone number",
+        "help": "Try 090--1234-5678 or 03-1234-5678.",
+        "error": "Enter a phone number that exists in Japan.",
+        "saved": "Saved as {number}"
+      },
+      "paste-labels": {
+        "label": "One pasted line per row",
+        "notOne": "not a single number"
+      },
+      "business-card": {
+        "label": "Text from a business card"
+      },
+      "company-page": {
+        "label": "Page text"
+      },
+      "csv-cleanup": {
+        "in": "CSV in",
+        "out": "CSV out"
+      },
+      "dedupe": {
+        "label": "One entry per line"
+      },
+      "display-format": {
+        "label": "Stored digits",
+        "help": "Try 0352538111, 0942210000 or 0570123456."
+      },
+      "e164": {
+        "label": "Phone number",
+        "help": "Try 0120-123-456: toll-free numbers have no international form.",
+        "domestic": "(domestic only)"
+      },
+      "extract-inquiry": {
+        "label": "Message from a contact form",
+        "none": "No phone numbers found."
+      },
+      "international-input": {
+        "label": "One number per line",
+        "rejected": "rejected"
+      },
+      "mobile-only": {
+        "label": "Mobile number for sign-in",
+        "help": "Try 03-5253-8111 or 050-1234-5678.",
+        "send": "We will send a code to {number}.",
+        "needMobile": "Enter a mobile number (060, 070, 080 or 090)."
+      },
+      "plan-check": {
+        "label": "One number per line",
+        "valid": "valid",
+        "invalid": "invalid"
+      },
+      "tel-link": {
+        "label": "Number on the page",
+        "help": "Try 0120-123-456."
+      },
+      "type-stats": {
+        "label": "One number per line"
+      }
+    }
   },
   "docs": {
     "toc": "On this page"

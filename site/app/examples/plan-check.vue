@@ -5,13 +5,15 @@ const input = ref(["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567
 const rows = computed(() => input.value.split("\n").filter((line) => line.trim())
   .map((line) => ({ line, valid: isValid(line) })));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ invalid: () => rows.value.filter((row) => !row.valid).map((row) => row.line) });
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-2">
-    <UFormField label="One number per line">
+    <UFormField :label="t('demo.examples.plan-check.label')">
       <UTextarea
         v-model="input"
         :rows="6"
@@ -25,7 +27,7 @@ useDemoState({ invalid: () => rows.value.filter((row) => !row.valid).map((row) =
         class="flex items-center gap-2"
       >
         <UBadge
-          :label="row.valid ? 'valid' : 'invalid'"
+          :label="row.valid ? t('demo.examples.plan-check.valid') : t('demo.examples.plan-check.invalid')"
           :color="row.valid ? 'success' : 'error'"
           variant="subtle"
           size="sm"

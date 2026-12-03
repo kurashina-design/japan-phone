@@ -9,12 +9,14 @@ From overseas: +81-3-5253-8111
 const found = computed(() => extract(page.value));
 const unique = computed(() => [...new Map(found.value.map((number) => [number.digits, number])).values()]);
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ found: () => found.value.length, unique: () => unique.value.map((number) => number.national) });
 </script>
 
 <template>
-  <UFormField label="Page text">
+  <UFormField :label="t('demo.examples.company-page.label')">
     <UTextarea
       v-model="page"
       :rows="4"

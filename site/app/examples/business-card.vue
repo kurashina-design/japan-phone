@@ -7,12 +7,14 @@ const card = ref(`株式会社サンプル 営業部
 携帯 〇九〇－一二三四－五六七八`);
 const found = computed(() => extract(card.value));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ found });
 </script>
 
 <template>
-  <UFormField label="Text from a business card">
+  <UFormField :label="t('demo.examples.business-card.label')">
     <UTextarea
       v-model="card"
       :rows="4"

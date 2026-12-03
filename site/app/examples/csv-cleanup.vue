@@ -18,20 +18,22 @@ const output = computed(() => {
   return ["id,phone,status", ...lines].join("\n");
 });
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ check: () => output.value.split("\n").filter((line) => line.endsWith(",check")).length });
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-2">
-    <UFormField label="CSV in">
+    <UFormField :label="t('demo.examples.csv-cleanup.in')">
       <UTextarea
         v-model="input"
         :rows="6"
         class="w-full font-mono"
       />
     </UFormField>
-    <UFormField label="CSV out">
+    <UFormField :label="t('demo.examples.csv-cleanup.out')">
       <pre class="rounded-md bg-elevated p-3 text-sm">{{ output }}</pre>
     </UFormField>
   </div>

@@ -13,13 +13,15 @@ const groups = computed(() => {
   return [...map].map(([number, entries]) => ({ number, entries }));
 });
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ groups });
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-2">
-    <UFormField label="One entry per line">
+    <UFormField :label="t('demo.examples.dedupe.label')">
       <UTextarea
         v-model="input"
         :rows="7"

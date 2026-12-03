@@ -5,14 +5,16 @@ import { normalize } from "@kurashina-design/moshimoshi";
 const stored = ref("0499823111");
 const number = computed(() => normalize(stored.value));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ national: () => number.value?.national ?? null });
 </script>
 
 <template>
   <UFormField
-    label="Stored digits"
-    help="Try 0352538111, 0942210000 or 0570123456."
+    :label="t('demo.examples.display-format.label')"
+    :help="t('demo.examples.display-format.help')"
   >
     <UInput
       v-model="stored"

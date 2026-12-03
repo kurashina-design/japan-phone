@@ -5,13 +5,15 @@ const input = ref(["+81-(0)50-3818-1250", "+81 90-1234-5678", "+81-3-5253-8111",
 const rows = computed(() => input.value.split("\n").filter((line) => line.trim())
   .map((line) => ({ line, number: normalize(line) })));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ rows: () => rows.value.map((row) => row.number?.national ?? null) });
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-2">
-    <UFormField label="One number per line">
+    <UFormField :label="t('demo.examples.international-input.label')">
       <UTextarea
         v-model="input"
         :rows="6"
@@ -27,7 +29,7 @@ useDemoState({ rows: () => rows.value.map((row) => row.number?.national ?? null)
         <span
           v-else
           class="text-error"
-        >rejected</span>
+        >{{ t('demo.examples.international-input.rejected') }}</span>
       </li>
     </ul>
   </div>

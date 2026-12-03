@@ -4,12 +4,14 @@ import { extract } from "@kurashina-design/moshimoshi";
 const message = ref("お世話になっております。日中は090-1234-5678、夜は自宅の092-513-5612までご連絡ください。");
 const found = computed(() => extract(message.value));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ found });
 </script>
 
 <template>
-  <UFormField label="Message from a contact form">
+  <UFormField :label="t('demo.examples.extract-inquiry.label')">
     <UTextarea
       v-model="message"
       :rows="4"
@@ -28,6 +30,6 @@ useDemoState({ found });
     <span
       v-if="!found.length"
       class="text-sm text-muted"
-    >No phone numbers found.</span>
+    >{{ t('demo.examples.extract-inquiry.none') }}</span>
   </div>
 </template>

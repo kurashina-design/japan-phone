@@ -12,12 +12,14 @@ const input = ref([
 const rows = computed(() => input.value.split("\n").filter((line) => line.trim())
   .map((line) => ({ line, national: normalize(line)?.national ?? null })));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ rows });
 </script>
 
 <template>
-  <UFormField label="One pasted line per row">
+  <UFormField :label="t('demo.examples.paste-labels.label')">
     <UTextarea
       v-model="input"
       :rows="5"
@@ -34,7 +36,7 @@ useDemoState({ rows });
         :name="row.national ? 'i-lucide-check' : 'i-lucide-x'"
         :class="row.national ? 'text-success' : 'text-error'"
       />
-      <code>{{ row.national ?? "not a single number" }}</code>
+      <code>{{ row.national ?? t('demo.examples.paste-labels.notOne') }}</code>
     </li>
   </ul>
 </template>

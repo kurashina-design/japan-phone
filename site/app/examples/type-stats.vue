@@ -16,13 +16,15 @@ const counts = computed(() => {
 });
 const largest = computed(() => Math.max(1, ...Object.values(counts.value)));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ counts });
 </script>
 
 <template>
   <div class="grid gap-4 sm:grid-cols-2">
-    <UFormField label="One number per line">
+    <UFormField :label="t('demo.examples.type-stats.label')">
       <UTextarea
         v-model="input"
         :rows="9"

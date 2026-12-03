@@ -4,14 +4,16 @@ import { normalize } from "@kurashina-design/moshimoshi";
 const input = ref("090-1234-5678");
 const number = computed(() => normalize(input.value));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ international: () => number.value?.international ?? null });
 </script>
 
 <template>
   <UFormField
-    label="Phone number"
-    help="Try 0120-123-456: toll-free numbers have no international form."
+    :label="t('demo.examples.e164.label')"
+    :help="t('demo.examples.e164.help')"
   >
     <UInput
       v-model="input"
@@ -19,6 +21,6 @@ useDemoState({ international: () => number.value?.international ?? null });
     />
   </UFormField>
   <p class="mt-4 font-mono text-lg">
-    {{ number ? number.international ?? "(domestic only)" : "—" }}
+    {{ number ? number.international ?? t('demo.examples.e164.domestic') : "—" }}
   </p>
 </template>

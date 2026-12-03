@@ -5,14 +5,16 @@ const input = ref("090-1234-5678");
 const number = computed(() => normalize(input.value));
 const canReceiveSms = computed(() => number.value?.type === "mobile");
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ type: () => number.value?.type ?? null, canReceiveSms });
 </script>
 
 <template>
   <UFormField
-    label="Mobile number for sign-in"
-    help="Try 03-5253-8111 or 050-1234-5678."
+    :label="t('demo.examples.mobile-only.label')"
+    :help="t('demo.examples.mobile-only.help')"
   >
     <UInput
       v-model="input"
@@ -25,6 +27,6 @@ useDemoState({ type: () => number.value?.type ?? null, canReceiveSms });
     :color="canReceiveSms ? 'success' : 'warning'"
     variant="subtle"
     :icon="canReceiveSms ? 'i-lucide-message-square' : 'i-lucide-phone-off'"
-    :title="canReceiveSms ? `We will send a code to ${number?.national}.` : 'Enter a mobile number (060, 070, 080 or 090).'"
+    :title="canReceiveSms ? t('demo.examples.mobile-only.send', { number: number?.national }) : t('demo.examples.mobile-only.needMobile')"
   />
 </template>

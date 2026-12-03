@@ -4,15 +4,17 @@ import { normalize } from "@kurashina-design/moshimoshi";
 const input = ref("０３（５２５３）８１１１");
 const number = computed(() => normalize(input.value));
 
+const { t } = useI18n();
+
 // Site helper: shows these values live next to the demo.
 useDemoState({ number });
 </script>
 
 <template>
   <UFormField
-    label="Phone number"
-    help="Try 090--1234-5678 or 03-1234-5678."
-    :error="input && !number ? 'Enter a phone number that exists in Japan.' : false"
+    :label="t('demo.examples.validate-input.label')"
+    :help="t('demo.examples.validate-input.help')"
+    :error="input && !number ? t('demo.examples.validate-input.error') : false"
   >
     <UInput
       v-model="input"
@@ -24,6 +26,13 @@ useDemoState({ number });
     v-if="number"
     class="mt-3 text-sm"
   >
-    Saved as <code>{{ number.national }}</code>
+    <i18n-t
+      keypath="demo.examples.validate-input.saved"
+      scope="global"
+    >
+      <template #number>
+        <code>{{ number.national }}</code>
+      </template>
+    </i18n-t>
   </p>
 </template>
