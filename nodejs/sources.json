@@ -5,6 +5,7 @@
   },
   "fixedLine": {
     "url": "https://www.soumu.go.jp/main_sosiki/joho_tsusin/top/tel_number/number_shitei.html",
+    "asOf": "2026-11-01",
     "files": [
       {
         "leadingDigit": "1",

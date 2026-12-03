@@ -71,6 +71,15 @@ def fixed_rows(content, leading_digit, url):
     return rows, as_of
 
 
+def designations_as_of(page):
+    """The date the MIC page gives for all its tables, as YYYY-MM-DD (README and the site quote it)."""
+    dates = re.findall(r"指定状況は、令和([0-9]+)年([0-9]+)月([0-9]+)日時点のものです。", page)
+    if len(dates) != 1:
+        raise ValueError("Expected one snapshot date on the MIC designation page")
+    year, month, day = (int(part) for part in dates[0])
+    return f"{2018 + year:04d}-{month:02d}-{day:02d}"
+
+
 def compress_fixed(rows):
     """Merge a prefix only when all ten children have the same formatting rule."""
     compressed = rows.copy()
@@ -129,6 +138,7 @@ def main():
         raise ValueError("MIC changed the number-plan PDF. Review the notice before updating the rules.")
 
     page = read_source(DESIGNATIONS, args.from_dir).decode("cp932")
+    page_as_of = designations_as_of(page)
     links = re.findall(r'<li>\s*([1-9])から始まる市外局番([^\r\n]*?)</li>', page)
     if [digit for digit, _ in links] != list(string.digits[1:]):
         raise ValueError("Expected nine fixed-line spreadsheet links on the MIC page")
@@ -159,7 +169,7 @@ def main():
 
     metadata = {
         "numberPlan": {"url": plan["url"], "sha256": plan["sha256"]},
-        "fixedLine": {"url": DESIGNATIONS, "files": sources},
+        "fixedLine": {"url": DESIGNATIONS, "asOf": page_as_of, "files": sources},
     }
     rendered = render(fixed, plan)
     notice = (ROOT / "NOTICE").read_bytes()

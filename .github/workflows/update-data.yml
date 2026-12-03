@@ -33,6 +33,14 @@ jobs:
       - run: python -m pip install -r scripts/requirements.txt
       - run: python scripts/update-data.py
       - run: python tests/check.py
+      - run: python tests/crosscheck.py
+      # New data leaves the README and the website quoting the old date and file table.
+      # List the places in the pull request instead of failing; Package CI fails until they are updated.
+      - name: Find documents that quote the old source metadata
+        run: |
+          if python tests/check-as-of.py > "$RUNNER_TEMP/as-of.txt" 2>&1; then
+            : > "$RUNNER_TEMP/as-of.txt"
+          fi
       - name: Open or update the review pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -58,8 +66,19 @@ jobs:
           git commit -m "Refresh MIC numbering data"
           git push "--force-with-lease=refs/heads/$branch:$previous" origin "HEAD:refs/heads/$branch"
 
+          body="Regenerated the bundled numbering tables from MIC sources. The shared Java, Node.js and Python tests passed. See data/sources.json for source URLs, snapshot dates, row counts and hashes."
+          if [ -s "$RUNNER_TEMP/as-of.txt" ]; then
+            body="$body
+
+          Before merging, update the README and the website to match data/sources.json (\`python tests/check-as-of.py\`):
+
+          \`\`\`
+          $(cat "$RUNNER_TEMP/as-of.txt")
+          \`\`\`"
+          fi
           if [ -z "$existing" ]; then
             gh pr create --head "$branch" --base "$BASE_BRANCH" \
-              --title "Refresh MIC numbering data" \
-              --body "Regenerated the bundled numbering tables from MIC sources. The shared Java, Node.js and Python tests passed. See data/sources.json for source URLs, snapshot dates, row counts and hashes."
+              --title "Refresh MIC numbering data" --body "$body"
+          else
+            gh pr edit "$existing" --body "$body"
           fi

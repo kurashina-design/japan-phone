@@ -24,8 +24,7 @@
     "blocks": "固定電話の番号帯",
     "types": "番号の種別",
     "languages": "言語で同じ結果",
-    "asOf": "データの基準日",
-    "asOfValue": "2026-11-01"
+    "asOf": "データの基準日"
   },
   "features": {
     "title": "moshimoshi を選ぶ理由",

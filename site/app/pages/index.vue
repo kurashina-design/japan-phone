@@ -16,7 +16,7 @@ const stats = computed(() => [
   { value: blocks.toLocaleString(locale.value), label: t("stats.blocks") },
   { value: "5", label: t("stats.types") },
   { value: "3", label: t("stats.languages") },
-  { value: t("stats.asOfValue"), label: t("stats.asOf") },
+  { value: sources.fixedLine.asOf, label: t("stats.asOf") },
 ]);
 
 const features = computed(() =>
