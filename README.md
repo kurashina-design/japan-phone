@@ -55,7 +55,7 @@ The supported types are fixed-line, voice mobile, 050 IP phone, toll-free (0120/
 
 `normalize` accepts fullwidth digits, individual Japanese kanji digits (〇 through 九), parenthesized local exchanges or whole numbers, and international notation such as `+81-(0)50-3818-1250`. Recognized labels and explicit extension annotations are accepted. The result contains the main number.
 
-`extract` accepts any text around a number, including line breaks. It joins digit groups separated by up to three spaces, hyphens (including `ー` and dashes), parentheses, or periods. It applies the same strict validation as `normalize` and never cuts a number out of a longer run of digits.
+`extract` accepts any text around a number, including line breaks. It joins digit groups separated by up to three spaces, hyphens (including `ー` and dashes), parentheses, or periods. It applies the same strict validation as `normalize` and never cuts a number out of a longer run of digits. It ignores where the separators fall, so misgrouped numbers such as `0120-12-3456` or `0922-12-1234` are returned with the correct grouping. As a result, other digit strings of the same length, such as part numbers, are picked up when they happen to fall in a valid block (for example, `0352-538-111` becomes `03-5253-8111`).
 
 See the [Japanese README](README.ja.md) for the exact input rules and build commands.
 
