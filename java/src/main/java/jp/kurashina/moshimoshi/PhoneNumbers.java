@@ -5,7 +5,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -26,6 +29,8 @@ public final class PhoneNumbers {
     );
     private static final Pattern COUNTRY_CODE = Pattern.compile("^\\+81[ -]*[1-9(]");
     private static final Pattern INTERNATIONAL_DIGITS = Pattern.compile("^\\+81[1-9]");
+    private static final String LOOSE_DIGITS = "0123456789０１２３４５６７８９〇一二三四五六七八九";
+    private static final String LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．";
     private static final Map<String, Rule> TABLE = loadTable();
 
     private PhoneNumbers() {}
@@ -53,6 +58,10 @@ public final class PhoneNumbers {
         if (internationalInput && !INTERNATIONAL_DIGITS.matcher(compact).find()) return Optional.empty();
         String digits = internationalInput ? "0" + compact.substring(3) : compact;
 
+        return lookup(digits, internationalInput);
+    }
+
+    private static Optional<NormalizedPhoneNumber> lookup(String digits, boolean internationalInput) {
         for (int width = Math.min(6, digits.length()); width >= 3; width--) {
             Rule rule = TABLE.get(digits.length() + ":" + digits.substring(0, width));
             if (rule == null) continue;
@@ -68,6 +77,63 @@ public final class PhoneNumbers {
             return Optional.of(new NormalizedPhoneNumber(national.toString(), digits, international, rule.type));
         }
         return Optional.empty();
+    }
+
+    public static List<NormalizedPhoneNumber> extract(String text) {
+        if (text == null) return Collections.emptyList();
+        List<String> groupDigits = new ArrayList<>();
+        List<Boolean> groupJoined = new ArrayList<>();
+        List<Boolean> groupPlus = new ArrayList<>();
+        int gapStart = 0;
+        for (int i = 0; i < text.length();) {
+            if (LOOSE_DIGITS.indexOf(text.charAt(i)) < 0) {
+                i++;
+                continue;
+            }
+            int start = i;
+            StringBuilder digits = new StringBuilder();
+            while (i < text.length() && LOOSE_DIGITS.indexOf(text.charAt(i)) >= 0) {
+                digits.append((char) ('0' + LOOSE_DIGITS.indexOf(text.charAt(i)) % 10));
+                i++;
+            }
+            boolean joined = !groupDigits.isEmpty() && start - gapStart <= 3;
+            for (int k = gapStart; joined && k < start; k++) joined = LOOSE_SEPARATORS.indexOf(text.charAt(k)) >= 0;
+            groupDigits.add(digits.toString());
+            groupJoined.add(joined);
+            groupPlus.add(start > 0 && "+＋".indexOf(text.charAt(start - 1)) >= 0);
+            gapStart = i;
+        }
+
+        List<NormalizedPhoneNumber> found = new ArrayList<>();
+        for (int i = 0; i < groupDigits.size();) {
+            NormalizedPhoneNumber best = null;
+            int end = i;
+            String first = groupDigits.get(i);
+            boolean international = groupPlus.get(i) && first.startsWith("81");
+            StringBuilder collected = new StringBuilder(international ? first.substring(2) : first);
+            for (int j = i; ; ) {
+                String candidate = international ? "0" + collected : collected.toString();
+                if (candidate.length() > 11) break;
+                if (candidate.length() >= 10) {
+                    Optional<NormalizedPhoneNumber> result = lookup(candidate, international);
+                    if (result.isPresent()) {
+                        best = result.get();
+                        end = j;
+                    }
+                }
+                if (++j >= groupDigits.size() || !groupJoined.get(j)) break;
+                if (!(international && j == i + 1 && first.equals("81") && groupDigits.get(j).equals("0"))) {
+                    collected.append(groupDigits.get(j));
+                }
+            }
+            if (best != null) {
+                found.add(best);
+                i = end + 1;
+            } else {
+                i++;
+            }
+        }
+        return Collections.unmodifiableList(found);
     }
 
     public static boolean isValid(String input) {

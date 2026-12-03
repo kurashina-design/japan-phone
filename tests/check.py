@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "java/src/main/resources"
 sys.path.insert(0, str(ROOT / "python/src"))
-from moshimoshi import is_valid, normalize
+from moshimoshi import extract, is_valid, normalize
 
 
 def main():
@@ -28,6 +28,17 @@ def main():
         if normalize(value) is not None or is_valid(value):
             raise AssertionError(f"Unexpected acceptance of {value!r}")
     print(f"Python: {len(fixtures)} common cases passed", flush=True)
+
+    extract_fixtures = json.loads((ROOT / "tests/extract-cases.json").read_text(encoding="utf-8"))
+    for case in extract_fixtures:
+        value, expected = case["input"], case["expected"]
+        actual = [list(astuple(result)) for result in extract(value)]
+        if actual != expected:
+            raise AssertionError(f"extract {value!r}: expected {expected!r}, got {actual!r}")
+    for value in (9012345678, True, {}, []):
+        if extract(value) != []:
+            raise AssertionError(f"Unexpected extraction from {value!r}")
+    print(f"Python: {len(extract_fixtures)} extract cases passed", flush=True)
 
     for name in ("numbers.tsv", "NOTICE", "LICENSE", "sources.json"):
         java = (RESOURCES / "moshimoshi" / name).read_bytes()
@@ -46,6 +57,12 @@ def main():
         if expected is not None:
             fields.extend("-" if field is None else field for field in expected)
         lines.append("\t".join(fields))
+    lines.append("EXTRACT")
+    for case in extract_fixtures:
+        value, expected = case["input"], case["expected"]
+        encoded = "-" if value is None else b64encode(value.encode()).decode("ascii")
+        serialized = ";".join(",".join("-" if field is None else field for field in result) for result in expected)
+        lines.append(encoded + "\t" + (serialized or "="))
 
     with TemporaryDirectory() as classes:
         java_sources = list((ROOT / "java/src/main/java").rglob("*.java"))

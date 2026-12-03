@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from importlib.resources import files
 import re
 
-__all__ = ["NormalizedPhoneNumber", "normalize", "is_valid"]
+__all__ = ["NormalizedPhoneNumber", "normalize", "is_valid", "extract"]
 
 
 @dataclass(frozen=True)
@@ -54,6 +54,10 @@ def normalize(value: str | None) -> NormalizedPhoneNumber | None:
         return None
     digits = "0" + compact[3:] if international_input else compact
 
+    return _lookup(digits, international_input)
+
+
+def _lookup(digits, international_input):
     for width in range(min(6, len(digits)), 2, -1):
         rule = _TABLE.get((len(digits), digits[:width]))
         if rule is None:
@@ -70,6 +74,60 @@ def normalize(value: str | None) -> NormalizedPhoneNumber | None:
             "-".join(parts), digits, "+81" + digits[1:] if international else None, kind
         )
     return None
+
+
+_LOOSE_DIGITS = "0123456789０１２３４５６７８９〇一二三四五六七八九"
+_LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．"
+
+
+def extract(value: str | None) -> list[NormalizedPhoneNumber]:
+    if not isinstance(value, str):
+        return []
+    groups = []
+    gap_start = 0
+    i = 0
+    while i < len(value):
+        if value[i] not in _LOOSE_DIGITS:
+            i += 1
+            continue
+        start = i
+        digits = ""
+        while i < len(value) and value[i] in _LOOSE_DIGITS:
+            digits += str(_LOOSE_DIGITS.index(value[i]) % 10)
+            i += 1
+        gap = value[gap_start:start]
+        joined = bool(groups) and len(gap) <= 3 and all(char in _LOOSE_SEPARATORS for char in gap)
+        groups.append((digits, joined, start > 0 and value[start - 1] in "+＋"))
+        gap_start = i
+
+    found = []
+    i = 0
+    while i < len(groups):
+        best = None
+        end = i
+        first, _, plus = groups[i]
+        international = plus and first.startswith("81")
+        collected = first[2:] if international else first
+        j = i
+        while True:
+            candidate = "0" + collected if international else collected
+            if len(candidate) > 11:
+                break
+            if len(candidate) >= 10:
+                result = _lookup(candidate, international)
+                if result is not None:
+                    best, end = result, j
+            j += 1
+            if j >= len(groups) or not groups[j][1]:
+                break
+            if not (international and j == i + 1 and first == "81" and groups[j][0] == "0"):
+                collected += groups[j][0]
+        if best is not None:
+            found.append(best)
+            i = end + 1
+        else:
+            i += 1
+    return found
 
 
 def is_valid(value: str | None) -> bool:

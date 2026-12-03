@@ -5,6 +5,7 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
+import java.util.List;
 import java.util.Optional;
 
 public final class JavaCases {
@@ -12,7 +13,7 @@ public final class JavaCases {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.US_ASCII));
         String line;
         int total = 0;
-        while ((line = reader.readLine()) != null) {
+        while ((line = reader.readLine()) != null && !line.equals("EXTRACT")) {
             String[] fields = line.split("\t");
             String input = fields[0].equals("-") ? null
                 : new String(Base64.getDecoder().decode(fields[0]), StandardCharsets.UTF_8);
@@ -32,5 +33,25 @@ public final class JavaCases {
             total++;
         }
         System.out.println("Java: " + total + " common cases passed");
+
+        int extracted = 0;
+        while ((line = reader.readLine()) != null) {
+            String[] fields = line.split("\t");
+            String input = fields[0].equals("-") ? null
+                : new String(Base64.getDecoder().decode(fields[0]), StandardCharsets.UTF_8);
+            List<NormalizedPhoneNumber> results = PhoneNumbers.extract(input);
+            StringBuilder actual = new StringBuilder();
+            for (NormalizedPhoneNumber value : results) {
+                if (actual.length() > 0) actual.append(';');
+                actual.append(value.getNational()).append(',').append(value.getDigits()).append(',')
+                    .append(value.getInternational().orElse("-")).append(',').append(value.getType());
+            }
+            String expected = fields[1].equals("=") ? "" : fields[1];
+            if (!actual.toString().equals(expected)) {
+                throw new AssertionError("Unexpected extraction for " + input + ": " + actual);
+            }
+            extracted++;
+        }
+        System.out.println("Java: " + extracted + " extract cases passed");
     }
 }

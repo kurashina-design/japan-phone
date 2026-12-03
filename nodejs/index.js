@@ -29,6 +29,10 @@ export function normalize(input) {
   if (internationalInput && !/^\+81[1-9]/.test(compact)) return null;
   const nationalDigits = internationalInput ? "0" + compact.slice(3) : compact;
 
+  return lookup(nationalDigits, internationalInput);
+}
+
+function lookup(nationalDigits, internationalInput) {
   for (let width = Math.min(6, nationalDigits.length); width >= 3; width--) {
     const rule = table.get(nationalDigits.length + ":" + nationalDigits.slice(0, width));
     if (!rule) continue;
@@ -47,6 +51,45 @@ export function normalize(input) {
     });
   }
   return null;
+}
+
+const looseDigits = "0123456789０１２３４５６７８９〇一二三四五六七八九";
+const looseSeparators = " -().　－‐‑−ー―–—（）．";
+
+export function extract(input) {
+  if (typeof input !== "string") return [];
+  const groups = [];
+  let gapStart = 0;
+  for (let i = 0; i < input.length;) {
+    if (!looseDigits.includes(input[i])) { i++; continue; }
+    let digitsOfGroup = "";
+    const start = i;
+    while (i < input.length && looseDigits.includes(input[i])) digitsOfGroup += looseDigits.indexOf(input[i++]) % 10;
+    const gap = input.slice(gapStart, start);
+    const joined = groups.length > 0 && gap.length <= 3 && [...gap].every(char => looseSeparators.includes(char));
+    groups.push({ digits: digitsOfGroup, joined, plus: start > 0 && "+＋".includes(input[start - 1]) });
+    gapStart = i;
+  }
+
+  const found = [];
+  for (let i = 0; i < groups.length;) {
+    let best = null;
+    let end = i;
+    const international = groups[i].plus && groups[i].digits.startsWith("81");
+    let collected = international ? groups[i].digits.slice(2) : groups[i].digits;
+    for (let j = i; ; ) {
+      const candidate = international ? "0" + collected : collected;
+      if (candidate.length > 11) break;
+      if (candidate.length >= 10) {
+        const result = lookup(candidate, international);
+        if (result) { best = result; end = j; }
+      }
+      if (++j >= groups.length || !groups[j].joined) break;
+      if (!(international && j === i + 1 && groups[i].digits === "81" && groups[j].digits === "0")) collected += groups[j].digits;
+    }
+    if (best) { found.push(best); i = end + 1; } else i++;
+  }
+  return found;
 }
 
 export function isValid(input) {

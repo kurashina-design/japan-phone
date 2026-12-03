@@ -9,3 +9,4 @@ export interface NormalizedPhoneNumber {
 
 export function normalize(input: string | null | undefined): NormalizedPhoneNumber | null;
 export function isValid(input: string | null | undefined): boolean;
+export function extract(input: string | null | undefined): NormalizedPhoneNumber[];
