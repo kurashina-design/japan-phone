@@ -1,4 +1,4 @@
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Store only the digits, and add the hyphens when you show the number.
 // The groups come from the numbering table: you cannot place them by counting digits.

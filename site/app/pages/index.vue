@@ -5,9 +5,9 @@ const { t, locale } = useI18n();
 const localePath = useLocalePath();
 
 useSeoMeta({
-  title: "moshimoshi",
+  title: "japan-phone",
   description: () => t("hero.description"),
-  ogTitle: "moshimoshi",
+  ogTitle: "japan-phone",
   ogDescription: () => t("hero.description"),
 });
 
@@ -38,9 +38,9 @@ const installs = [
   {
     label: "Node.js",
     slot: "node",
-    code: `npm install @kurashina-design/moshimoshi
+    code: `npm install @kurashina-design/japan-phone
 
-import { normalize, extract } from "@kurashina-design/moshimoshi";
+import { normalize, extract } from "@kurashina-design/japan-phone";
 normalize("〇三（五二五三）八一一一").national; // "03-5253-8111"
 extract("日中は090-1234-5678まで").length;      // 1`,
   },
@@ -49,7 +49,7 @@ extract("日中は090-1234-5678まで").length;      // 1`,
     slot: "python",
     code: `pip install japan-phone
 
-from moshimoshi import extract, normalize
+from japan_phone import extract, normalize
 normalize("〇三（五二五三）八一一一").national  # "03-5253-8111"
 len(extract("日中は090-1234-5678まで"))        # 1`,
   },
@@ -58,12 +58,12 @@ len(extract("日中は090-1234-5678まで"))        # 1`,
     slot: "java",
     code: `<dependency>
   <groupId>jp.kurashina</groupId>
-  <artifactId>moshimoshi</artifactId>
+  <artifactId>japan-phone</artifactId>
   <version>0.1.0</version>
 </dependency>
 
-PhoneNumbers.normalize("〇三（五二五三）八一一一").get().getNational(); // "03-5253-8111"
-PhoneNumbers.extract("日中は090-1234-5678まで").size();                // 1`,
+JapanPhone.normalize("〇三（五二五三）八一一一").get().getNational(); // "03-5253-8111"
+JapanPhone.extract("日中は090-1234-5678まで").size();                // 1`,
   },
 ];
 
@@ -83,9 +83,9 @@ const categoryIcons: Record<string, string> = {
 };
 
 const comparison = computed(() => [
-  { input: "03-1234-5678", moshimoshi: locale.value === "ja" ? "不正" : "Invalid", libphonenumber: locale.value === "ja" ? "妥当" : "Valid" },
-  { input: "090--1234-5678", moshimoshi: locale.value === "ja" ? "不正" : "Invalid", libphonenumber: locale.value === "ja" ? "妥当" : "Valid" },
-  { input: "〇九〇－一二三四－五六七八", moshimoshi: "090-1234-5678", libphonenumber: locale.value === "ja" ? "解析不能" : "Cannot parse" },
+  { input: "03-1234-5678", japanPhone: locale.value === "ja" ? "不正" : "Invalid", libphonenumber: locale.value === "ja" ? "妥当" : "Valid" },
+  { input: "090--1234-5678", japanPhone: locale.value === "ja" ? "不正" : "Invalid", libphonenumber: locale.value === "ja" ? "妥当" : "Valid" },
+  { input: "〇九〇－一二三四－五六七八", japanPhone: "090-1234-5678", libphonenumber: locale.value === "ja" ? "解析不能" : "Cannot parse" },
 ]);
 </script>
 
@@ -176,7 +176,7 @@ const comparison = computed(() => [
             <tr>
               <th class="px-4 py-2 font-medium" />
               <th class="px-4 py-2 font-medium">
-                moshimoshi
+                japan-phone
               </th>
               <th class="px-4 py-2 font-medium">
                 libphonenumber
@@ -193,7 +193,7 @@ const comparison = computed(() => [
                 {{ row.input }}
               </td>
               <td class="px-4 py-2 font-mono text-highlighted">
-                {{ row.moshimoshi }}
+                {{ row.japanPhone }}
               </td>
               <td class="px-4 py-2 font-mono text-muted">
                 {{ row.libphonenumber }}

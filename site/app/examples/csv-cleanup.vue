@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 const input = ref(`id,phone
 1,03(5253)8111

@@ -21,7 +21,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "java/src/main/resources"
 sys.path.insert(0, str(ROOT / "python/src"))
-from moshimoshi import extract, normalize
+from japan_phone import extract, normalize
 
 
 FULLWIDTH = str.maketrans("0123456789", "０１２３４５６７８９")
@@ -39,9 +39,9 @@ def decimal_zeros():
     """The Unicode 18.0 decimal digit sets of tests/decimal-digits.txt, checked against each package."""
     lines = (ROOT / "tests/decimal-digits.txt").read_text(encoding="ascii").splitlines()
     zeros = [int(line, 16) for line in lines if line and not line.startswith("#")]
-    for path, start, end in (("python/src/moshimoshi/__init__.py", "_DECIMAL_ZEROS = (", ")"),
+    for path, start, end in (("python/src/japan_phone/__init__.py", "_DECIMAL_ZEROS = (", ")"),
                              ("nodejs/core.js", "const decimalZeros = [", "]"),
-                             ("java/src/main/java/jp/kurashina/moshimoshi/PhoneNumbers.java", "DECIMAL_ZEROS = {", "}")):
+                             ("java/src/main/java/jp/kurashina/japanphone/JapanPhone.java", "DECIMAL_ZEROS = {", "}")):
         source = (ROOT / path).read_text(encoding="utf-8")
         listed = source[source.index(start) + len(start):]
         listed = [int(value, 16) for value in re.findall(r"0x[0-9a-f]+", listed[:listed.index(end)])]

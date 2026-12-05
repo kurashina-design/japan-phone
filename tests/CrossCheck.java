@@ -1,5 +1,5 @@
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -10,7 +10,7 @@ import java.util.Optional;
 
 /** Reads base64 inputs, one per line, and prints each result the way tests/crosscheck.py does. */
 public final class CrossCheck {
-    private static String fields(NormalizedPhoneNumber number) {
+    private static String fields(JapanPhoneNumber number) {
         return number.getNational() + "," + number.getDigits() + ","
             + number.getInternational().orElse("-") + "," + number.getType().getValue();
     }
@@ -22,9 +22,9 @@ public final class CrossCheck {
         while ((line = reader.readLine()) != null) {
             if (line.isEmpty()) continue;
             String value = new String(Base64.getDecoder().decode(line), StandardCharsets.UTF_8);
-            Optional<NormalizedPhoneNumber> number = PhoneNumbers.normalize(value);
+            Optional<JapanPhoneNumber> number = JapanPhone.normalize(value);
             StringBuilder found = new StringBuilder();
-            for (NormalizedPhoneNumber result : PhoneNumbers.extract(value)) {
+            for (JapanPhoneNumber result : JapanPhone.extract(value)) {
                 if (found.length() > 0) found.append(';');
                 found.append(fields(result));
             }

@@ -21,7 +21,7 @@ The result holds the main number only; the extension is not kept. Anything else 
 ::code-group
 
 ```js [Node.js]
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Lines copied from web pages and email signatures.
 const pasted = [
@@ -33,7 +33,7 @@ for (const line of pasted) console.log(normalize(line)?.national);
 ```
 
 ```python [Python]
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Lines copied from web pages and email signatures.
 pasted = [
@@ -46,8 +46,8 @@ for line in pasted:
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
 // Lines copied from web pages and email signatures.
 String[] pasted = {
@@ -56,7 +56,7 @@ String[] pasted = {
   "Ｔｅｌ： （092（513）5612） （直通）",
 };
 for (String line : pasted) {
-  System.out.println(PhoneNumbers.normalize(line).map(NormalizedPhoneNumber::getNational).orElse(null));
+  System.out.println(JapanPhone.normalize(line).map(JapanPhoneNumber::getNational).orElse(null));
 }
 ```
 

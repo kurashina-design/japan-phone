@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { extract } from "@kurashina-design/moshimoshi";
+import { extract } from "@kurashina-design/japan-phone";
 
 const message = ref("お世話になっております。日中は090-1234-5678、夜は自宅の092-513-5612までご連絡ください。");
 const found = computed(() => extract(message.value));

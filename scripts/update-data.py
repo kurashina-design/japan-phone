@@ -19,9 +19,9 @@ INDEX = BASE + "/main_sosiki/joho_tsusin/top/tel_number/"
 DESIGNATIONS = INDEX + "number_shitei.html"
 HEADER = ["番号区画コード", "番号", "市外局番", "市内局番", "事業者", "使用状況", "備考"]
 TARGETS = (
-    "java/src/main/resources/moshimoshi",
+    "java/src/main/resources/japan-phone",
     "nodejs",
-    "python/src/moshimoshi",
+    "python/src/japan_phone",
 )
 
 

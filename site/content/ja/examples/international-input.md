@@ -19,7 +19,7 @@ uses: [normalize]
 ::code-group
 
 ```js [Node.js]
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Numbers written for callers abroad.
 const inputs = ["+81-(0)50-3818-1250", "+81 90-1234-5678", "+81-3-5253-8111", "+81 120 123 456", "+810352538111"];
@@ -27,7 +27,7 @@ for (const input of inputs) console.log(input, "->", normalize(input)?.national 
 ```
 
 ```python [Python]
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Numbers written for callers abroad.
 inputs = ["+81-(0)50-3818-1250", "+81 90-1234-5678", "+81-3-5253-8111", "+81 120 123 456", "+810352538111"]
@@ -37,13 +37,13 @@ for value in inputs:
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
 // Numbers written for callers abroad.
 String[] inputs = {"+81-(0)50-3818-1250", "+81 90-1234-5678", "+81-3-5253-8111", "+81 120 123 456", "+810352538111"};
 for (String input : inputs) {
-  System.out.println(input + " -> " + PhoneNumbers.normalize(input).map(NormalizedPhoneNumber::getNational).orElse("rejected"));
+  System.out.println(input + " -> " + JapanPhone.normalize(input).map(JapanPhoneNumber::getNational).orElse("rejected"));
 }
 ```
 

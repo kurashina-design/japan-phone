@@ -13,7 +13,7 @@ export default defineNuxtConfig({
 
   // The site imports the Node.js package's own entry, so every demo runs the code and table in this repository.
   alias: {
-    "@kurashina-design/moshimoshi": fileURLToPath(new URL("../nodejs/index.js", import.meta.url)),
+    "@kurashina-design/japan-phone": fileURLToPath(new URL("../nodejs/index.js", import.meta.url)),
   },
 
   app: {
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
-    baseUrl: process.env.SITE_ORIGIN || "https://moshimoshi.kurashina.jp",
+    baseUrl: process.env.SITE_ORIGIN || "https://japan-phone.kurashina.jp",
     defaultLocale: "en",
     strategy: "prefix_except_default",
     detectBrowserLanguage: false,

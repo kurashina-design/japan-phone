@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { extract, normalize } from "@kurashina-design/moshimoshi";
+import { extract, normalize } from "@kurashina-design/japan-phone";
 
 const { t } = useI18n();
 const input = ref("電話：〇三（五二五三）八一一一（代表）");

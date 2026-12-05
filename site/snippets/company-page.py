@@ -1,4 +1,4 @@
-from moshimoshi import extract
+from japan_phone import extract
 
 # The contact section of a company page. The same number appears twice in different notations.
 page = """本社 TEL 03-5253-8111 / FAX 03-5253-8112

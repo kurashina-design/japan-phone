@@ -21,7 +21,7 @@ uses: [normalize]
 ::code-group
 
 ```js [Node.js]
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Values typed into a phone number field.
 for (const input of ["03-5253-8111", "０３（５２５３）８１１１", "090--1234-5678", "03-1234-5678"]) {
@@ -31,7 +31,7 @@ for (const input of ["03-5253-8111", "０３（５２５３）８１１１", "09
 ```
 
 ```python [Python]
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Values typed into a phone number field.
 for value in ["03-5253-8111", "０３（５２５３）８１１１", "090--1234-5678", "03-1234-5678"]:
@@ -40,13 +40,13 @@ for value in ["03-5253-8111", "０３（５２５３）８１１１", "090--1234
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 import java.util.Optional;
 
 // Values typed into a phone number field.
 for (String input : new String[] {"03-5253-8111", "０３（５２５３）８１１１", "090--1234-5678", "03-1234-5678"}) {
-  Optional<NormalizedPhoneNumber> number = PhoneNumbers.normalize(input);
+  Optional<JapanPhoneNumber> number = JapanPhone.normalize(input);
   System.out.println(number.isPresent() ? "ok: " + number.get().getNational() : "error: " + input);
 }
 ```

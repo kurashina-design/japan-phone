@@ -27,7 +27,7 @@
     "asOf": "Data as of"
   },
   "features": {
-    "title": "Why moshimoshi",
+    "title": "Why japan-phone",
     "plan": {
       "title": "Strict, by the MIC documents",
       "description": "03-1234-5678 is invalid: the MIC tables of local exchange codes have no such block."
@@ -71,7 +71,7 @@
   },
   "brand": {
     "title": "Made by Kurashina Design",
-    "description": "moshimoshi is designed, built, and maintained by Kurashina Design. The code is under the MIT License. The bundled data was derived from MIC sources.",
+    "description": "japan-phone is designed, built, and maintained by Kurashina Design. The code is under the MIT License. The bundled data was derived from MIC sources.",
     "link": "Kurashina Design on GitHub"
   },
   "examples": {
@@ -88,7 +88,7 @@
       "forms": "Input fields: validate, accept pasted text, check the type, link.",
       "text": "Pick phone numbers out of messages, pages, and business cards.",
       "data": "Clean, deduplicate, count, and convert stored numbers.",
-      "rules": "Which numbers moshimoshi rejects, and why."
+      "rules": "Which numbers japan-phone rejects, and why."
     }
   },
   "demo": {
@@ -160,7 +160,7 @@
   "footer": {
     "by": "Made by",
     "copyright": "© 2026 Kurashina Design · Code: MIT",
-    "attribution": "Source: MIC numbering plan and assignment tables (processed by Kurashina Design for moshimoshi)",
+    "attribution": "Source: MIC numbering plan and assignment tables (processed by Kurashina Design for japan-phone)",
     "builtWith": "Built with {nuxt}, {ui}, and {content}."
   },
   "notFound": "Page not found",

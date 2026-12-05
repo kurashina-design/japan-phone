@@ -11,4 +11,4 @@ requires-python = ">=3.11"
 license = "MIT"
 
 [tool.setuptools.package-data]
-moshimoshi = ["numbers.tsv", "NOTICE", "LICENSE", "sources.json"]
+japan_phone = ["numbers.tsv", "NOTICE", "LICENSE", "sources.json"]

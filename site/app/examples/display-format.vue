@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Digits as stored in a database column.
 const stored = ref("0499823111");

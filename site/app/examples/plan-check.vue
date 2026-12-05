@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { isValid } from "@kurashina-design/moshimoshi";
+import { isValid } from "@kurashina-design/japan-phone";
 
 const input = ref(["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567", "0123-00-0000"].join("\n"));
 const rows = computed(() => input.value.split("\n").filter((line) => line.trim())

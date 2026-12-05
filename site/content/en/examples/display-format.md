@@ -11,14 +11,14 @@ uses: [normalize, national]
 
 Many systems store numbers as digits only. To show them, call `normalize` on the digits and use `national`.
 
-You cannot place the hyphens by counting digits. `0499823111` is `04998-2-3111` and `0942210000` is `0942-21-0000`: the length of the area code depends on the number. moshimoshi reads it from the MIC tables.
+You cannot place the hyphens by counting digits. `0499823111` is `04998-2-3111` and `0942210000` is `0942-21-0000`: the length of the area code depends on the number. japan-phone reads it from the MIC tables.
 
 ## In each language
 
 ::code-group
 
 ```js [Node.js]
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Store only the digits, and add the hyphens when you show the number.
 // The groups come from the numbering table: you cannot place them by counting digits.
@@ -28,7 +28,7 @@ for (const digits of ["0352538111", "0499823111", "0942210000", "0570123456", "0
 ```
 
 ```python [Python]
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Store only the digits, and add the hyphens when you show the number.
 # The groups come from the numbering table: you cannot place them by counting digits.
@@ -37,13 +37,13 @@ for digits in ["0352538111", "0499823111", "0942210000", "0570123456", "01209501
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
 // Store only the digits, and add the hyphens when you show the number.
 // The groups come from the numbering table: you cannot place them by counting digits.
 for (String digits : new String[] {"0352538111", "0499823111", "0942210000", "0570123456", "0120950178"}) {
-  System.out.println(digits + " -> " + PhoneNumbers.normalize(digits).get().getNational());
+  System.out.println(digits + " -> " + JapanPhone.normalize(digits).get().getNational());
 }
 ```
 

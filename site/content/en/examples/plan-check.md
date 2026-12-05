@@ -9,7 +9,7 @@ uses: [isValid]
 
 ## How it works
 
-moshimoshi validates against the numbering plan and the MIC tables of local exchange codes.
+japan-phone validates against the numbering plan and the MIC tables of local exchange codes.
 
 - A fixed-line block must be listed in the MIC tables, as in use or unused.
 - The blocks of `03-1234-5678`, `092-123-4567`, and `0123-00-0000` are not listed. The tables have no block where the digit after the area code is `0` or `1`.
@@ -21,7 +21,7 @@ libphonenumber accepts all three as valid fixed-line numbers. In our December 20
 ::code-group
 
 ```js [Node.js]
-import { isValid } from "@kurashina-design/moshimoshi";
+import { isValid } from "@kurashina-design/japan-phone";
 
 // Every fixed-line block must be in the MIC tables of local exchange codes.
 for (const input of ["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567", "0123-00-0000"]) {
@@ -30,7 +30,7 @@ for (const input of ["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-45
 ```
 
 ```python [Python]
-from moshimoshi import is_valid
+from japan_phone import is_valid
 
 # Every fixed-line block must be in the MIC tables of local exchange codes.
 for value in ["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567", "0123-00-0000"]:
@@ -38,11 +38,11 @@ for value in ["03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567", "0
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhone;
 
 // Every fixed-line block must be in the MIC tables of local exchange codes.
 for (String input : new String[] {"03-5253-8111", "03-1234-5678", "092-513-5612", "092-123-4567", "0123-00-0000"}) {
-  System.out.println(input + " " + (PhoneNumbers.isValid(input) ? "valid" : "invalid"));
+  System.out.println(input + " " + (JapanPhone.isValid(input) ? "valid" : "invalid"));
 }
 ```
 

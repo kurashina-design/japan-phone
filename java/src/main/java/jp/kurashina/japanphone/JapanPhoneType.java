@@ -1,7 +1,7 @@
-package jp.kurashina.moshimoshi;
+package jp.kurashina.japanphone;
 
 /** The kind of a Japanese phone number. */
-public enum PhoneNumberType {
+public enum JapanPhoneType {
     /** Fixed-line number with an area code, such as 03-5253-8111. */
     FIXED_LINE("fixed_line"),
     /** Voice mobile number: 060, 070, 080, or 090. */
@@ -15,7 +15,7 @@ public enum PhoneNumberType {
 
     private final String value;
 
-    PhoneNumberType(String value) {
+    JapanPhoneType(String value) {
         this.value = value;
     }
 
@@ -30,8 +30,8 @@ public enum PhoneNumberType {
         return value;
     }
 
-    static PhoneNumberType fromValue(String value) {
-        for (PhoneNumberType type : values()) {
+    static JapanPhoneType fromValue(String value) {
+        for (JapanPhoneType type : values()) {
             if (type.value.equals(value)) return type;
         }
         throw new IllegalArgumentException("Unknown phone number type: " + value);

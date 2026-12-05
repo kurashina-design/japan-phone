@@ -1,4 +1,4 @@
-package jp.kurashina.moshimoshi;
+package jp.kurashina.japanphone;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-public final class PhoneNumbers {
+public final class JapanPhone {
     private static final String FULLWIDTH = "０１２３４５６７８９〇一二三四五六七八九＋－（）　：‐‑−";
     private static final String ASCII = "01234567890123456789+-() :---";
     private static final Pattern LINE_BREAK_OR_TAB = Pattern.compile("[\r\n\t\u2028\u2029]");
@@ -37,9 +37,9 @@ public final class PhoneNumbers {
     private static final String LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．";
     private static final Map<String, Rule> TABLE = loadTable();
 
-    private PhoneNumbers() {}
+    private JapanPhone() {}
 
-    public static Optional<NormalizedPhoneNumber> normalize(String input) {
+    public static Optional<JapanPhoneNumber> normalize(String input) {
         if (input == null || input.length() > 128 || LINE_BREAK_OR_TAB.matcher(input).find()) return Optional.empty();
         StringBuilder ascii = new StringBuilder(input.length());
         for (int i = 0; i < input.length(); i++) {
@@ -65,7 +65,7 @@ public final class PhoneNumbers {
         return lookup(digits, internationalInput);
     }
 
-    private static Optional<NormalizedPhoneNumber> lookup(String digits, boolean internationalInput) {
+    private static Optional<JapanPhoneNumber> lookup(String digits, boolean internationalInput) {
         for (int width = Math.min(6, digits.length()); width >= 3; width--) {
             Rule rule = TABLE.get(digits.length() + ":" + digits.substring(0, width));
             if (rule == null) continue;
@@ -78,12 +78,12 @@ public final class PhoneNumbers {
                 offset += size;
             }
             String international = rule.international ? "+81" + digits.substring(1) : null;
-            return Optional.of(new NormalizedPhoneNumber(national.toString(), digits, international, rule.type));
+            return Optional.of(new JapanPhoneNumber(national.toString(), digits, international, rule.type));
         }
         return Optional.empty();
     }
 
-    public static List<NormalizedPhoneNumber> extract(String text) {
+    public static List<JapanPhoneNumber> extract(String text) {
         if (text == null) return Collections.emptyList();
         // A group is a run of digits. Decimal digits of other scripts belong to the run but make
         // it unusable, so a number is never cut out of a longer run of digits.
@@ -116,9 +116,9 @@ public final class PhoneNumbers {
             gapStart = i;
         }
 
-        List<NormalizedPhoneNumber> found = new ArrayList<>();
+        List<JapanPhoneNumber> found = new ArrayList<>();
         for (int i = 0; i < groupDigits.size();) {
-            NormalizedPhoneNumber best = null;
+            JapanPhoneNumber best = null;
             int end = i;
             String first = groupDigits.get(i);
             boolean plus = groupPlus.get(i);
@@ -128,7 +128,7 @@ public final class PhoneNumbers {
                 String candidate = international ? "0" + collected : collected.toString();
                 if (candidate.length() > 11) break;
                 if (candidate.length() >= 10) {
-                    Optional<NormalizedPhoneNumber> result = lookup(candidate, international);
+                    Optional<JapanPhoneNumber> result = lookup(candidate, international);
                     if (result.isPresent()) {
                         best = result.get();
                         end = j;
@@ -187,8 +187,8 @@ public final class PhoneNumbers {
     }
 
     private static Map<String, Rule> loadTable() {
-        InputStream stream = PhoneNumbers.class.getResourceAsStream("/moshimoshi/numbers.tsv");
-        if (stream == null) throw new IllegalStateException("Missing moshimoshi/numbers.tsv");
+        InputStream stream = JapanPhone.class.getResourceAsStream("/japan-phone/numbers.tsv");
+        if (stream == null) throw new IllegalStateException("Missing japan-phone/numbers.tsv");
         Map<String, Rule> table = new HashMap<>();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.US_ASCII))) {
             String line;
@@ -197,20 +197,20 @@ public final class PhoneNumbers {
                 String[] sizes = columns[3].split("-");
                 int[] groups = new int[sizes.length];
                 for (int i = 0; i < sizes.length; i++) groups[i] = Integer.parseInt(sizes[i]);
-                table.put(columns[1] + ":" + columns[0], new Rule(PhoneNumberType.fromValue(columns[2]), groups, columns[4].equals("1")));
+                table.put(columns[1] + ":" + columns[0], new Rule(JapanPhoneType.fromValue(columns[2]), groups, columns[4].equals("1")));
             }
         } catch (IOException exception) {
-            throw new IllegalStateException("Cannot read moshimoshi/numbers.tsv", exception);
+            throw new IllegalStateException("Cannot read japan-phone/numbers.tsv", exception);
         }
         return table;
     }
 
     private static final class Rule {
-        final PhoneNumberType type;
+        final JapanPhoneType type;
         final int[] groups;
         final boolean international;
 
-        Rule(PhoneNumberType type, int[] groups, boolean international) {
+        Rule(JapanPhoneType type, int[] groups, boolean international) {
             this.type = type;
             this.groups = groups;
             this.international = international;

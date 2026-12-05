@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 const input = ref(["+81-(0)50-3818-1250", "+81 90-1234-5678", "+81-3-5253-8111", "+81 120 123 456", "+810352538111"].join("\n"));
 const rows = computed(() => input.value.split("\n").filter((line) => line.trim())

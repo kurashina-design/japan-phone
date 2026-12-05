@@ -27,7 +27,7 @@
     "asOf": "データの基準日"
   },
   "features": {
-    "title": "moshimoshi を選ぶ理由",
+    "title": "japan-phone を選ぶ理由",
     "plan": {
       "title": "総務省の資料どおりの厳しい判定",
       "description": "03-1234-5678 は不正です。総務省の市内局番の表に、その番号帯がないからです。"
@@ -71,7 +71,7 @@
   },
   "brand": {
     "title": "Kurashina Design が開発",
-    "description": "moshimoshi は Kurashina Design が設計・開発・保守しています。コードは MIT License です。同梱データは総務省の資料を加工して作成しています。",
+    "description": "japan-phone は Kurashina Design が設計・開発・保守しています。コードは MIT License です。同梱データは総務省の資料を加工して作成しています。",
     "link": "GitHub の Kurashina Design"
   },
   "examples": {
@@ -88,7 +88,7 @@
       "forms": "入力欄：検査、貼り付けの受け付け、種別の確認、リンク。",
       "text": "問い合わせ文、Web ページ、名刺から電話番号を拾う。",
       "data": "保存した番号を整え、重複を除き、数え、変換する。",
-      "rules": "moshimoshi が断る番号と、その理由。"
+      "rules": "japan-phone が断る番号と、その理由。"
     }
   },
   "demo": {
@@ -160,7 +160,7 @@
   "footer": {
     "by": "開発",
     "copyright": "© 2026 Kurashina Design · コード: MIT",
-    "attribution": "出典: 総務省「電気通信番号計画」「電気通信番号指定状況」（Kurashina Design が moshimoshi で加工）",
+    "attribution": "出典: 総務省「電気通信番号計画」「電気通信番号指定状況」（Kurashina Design が japan-phone で加工）",
     "builtWith": "{nuxt}、{ui}、{content} で作成しています。"
   },
   "notFound": "ページが見つかりません",

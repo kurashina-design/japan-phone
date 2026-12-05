@@ -1,5 +1,5 @@
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
 // Lines copied from web pages and email signatures.
 String[] pasted = {
@@ -8,5 +8,5 @@ String[] pasted = {
   "Ｔｅｌ： （092（513）5612） （直通）",
 };
 for (String line : pasted) {
-  System.out.println(PhoneNumbers.normalize(line).map(NormalizedPhoneNumber::getNational).orElse(null));
+  System.out.println(JapanPhone.normalize(line).map(JapanPhoneNumber::getNational).orElse(null));
 }

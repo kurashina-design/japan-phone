@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { extract } from "@kurashina-design/moshimoshi";
+import { extract } from "@kurashina-design/japan-phone";
 
 // The contact section of a company page. The same number appears twice in different notations.
 const page = ref(`本社 TEL 03-5253-8111 / FAX 03-5253-8112

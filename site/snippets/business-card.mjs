@@ -1,4 +1,4 @@
-import { extract } from "@kurashina-design/moshimoshi";
+import { extract } from "@kurashina-design/japan-phone";
 
 // Text read from a business card printed in vertical writing, with kanji digits.
 const card = `株式会社サンプル 営業部

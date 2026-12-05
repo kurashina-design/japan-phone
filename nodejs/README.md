@@ -1,9 +1,9 @@
-# moshimoshi
+# japan-phone
 
 Validate, format, and find Japanese phone numbers offline, using only the numbering plan and the fixed-line assignment tables published by the Ministry of Internal Affairs and Communications (MIC). Runs in Node.js 22+ and, through a bundler such as Vite or webpack, in browsers. No runtime dependencies.
 
 ```js
-import { normalize, isValid, extract } from "@kurashina-design/moshimoshi";
+import { normalize, isValid, extract } from "@kurashina-design/japan-phone";
 
 normalize("〇九〇－一二三四－五六七八");
 // { national: "090-1234-5678", digits: "09012345678",

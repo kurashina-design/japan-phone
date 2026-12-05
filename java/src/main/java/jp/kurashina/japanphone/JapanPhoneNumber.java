@@ -1,16 +1,16 @@
-package jp.kurashina.moshimoshi;
+package jp.kurashina.japanphone;
 
 import java.util.Objects;
 import java.util.Optional;
 
 /** A valid Japanese phone number in fixed notations. Two results are equal when all their fields are equal. */
-public final class NormalizedPhoneNumber {
+public final class JapanPhoneNumber {
     private final String national;
     private final String digits;
     private final String international;
-    private final PhoneNumberType type;
+    private final JapanPhoneType type;
 
-    NormalizedPhoneNumber(String national, String digits, String international, PhoneNumberType type) {
+    JapanPhoneNumber(String national, String digits, String international, JapanPhoneType type) {
         this.national = national;
         this.digits = digits;
         this.international = international;
@@ -27,13 +27,13 @@ public final class NormalizedPhoneNumber {
     public Optional<String> getInternational() { return Optional.ofNullable(international); }
 
     /** The kind of number. */
-    public PhoneNumberType getType() { return type; }
+    public JapanPhoneType getType() { return type; }
 
     @Override
     public boolean equals(Object other) {
         if (this == other) return true;
-        if (!(other instanceof NormalizedPhoneNumber)) return false;
-        NormalizedPhoneNumber that = (NormalizedPhoneNumber) other;
+        if (!(other instanceof JapanPhoneNumber)) return false;
+        JapanPhoneNumber that = (JapanPhoneNumber) other;
         return national.equals(that.national) && digits.equals(that.digits)
             && Objects.equals(international, that.international) && type == that.type;
     }
@@ -45,7 +45,7 @@ public final class NormalizedPhoneNumber {
 
     @Override
     public String toString() {
-        return "NormalizedPhoneNumber{national=" + national + ", digits=" + digits
+        return "JapanPhoneNumber{national=" + national + ", digits=" + digits
             + ", international=" + international + ", type=" + type + "}";
     }
 }

@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "java/src/main/resources"
 sys.path.insert(0, str(ROOT / "python/src"))
-from moshimoshi import extract, is_valid, normalize
+from japan_phone import extract, is_valid, normalize
 
 
 def main():
@@ -41,9 +41,9 @@ def main():
     print(f"Python: {len(extract_fixtures)} extract cases passed", flush=True)
 
     for name in ("numbers.tsv", "NOTICE", "LICENSE", "sources.json"):
-        java = (RESOURCES / "moshimoshi" / name).read_bytes()
+        java = (RESOURCES / "japan-phone" / name).read_bytes()
         node = (ROOT / "nodejs" / name).read_bytes()
-        python = (ROOT / "python/src/moshimoshi" / name).read_bytes()
+        python = (ROOT / "python/src/japan_phone" / name).read_bytes()
         if java != node or node != python:
             raise AssertionError(f"Different bundled {name} across languages")
 

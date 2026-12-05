@@ -1,4 +1,4 @@
-# moshimoshi
+# japan-phone
 
 Validate, format, and find Japanese phone numbers offline, using only the numbering plan and the fixed-line assignment tables published by the Ministry of Internal Affairs and Communications (MIC). For Python 3.11+. No runtime dependencies.
 
@@ -6,19 +6,17 @@ Validate, format, and find Japanese phone numbers offline, using only the number
 pip install japan-phone
 ```
 
-The package is named `japan-phone` on PyPI and is imported as `moshimoshi`, the name of the library in all its languages.
-
 ```python
-from moshimoshi import normalize, is_valid, extract
+from japan_phone import normalize, is_valid, extract
 
 normalize("〇九〇－一二三四－五六七八")
-# NormalizedPhoneNumber(national='090-1234-5678', digits='09012345678',
+# JapanPhoneNumber(national='090-1234-5678', digits='09012345678',
 #                       international='+819012345678', type='mobile')
 normalize("03-1234-5678")  # None: the MIC tables have no 03-1234 block
 is_valid("090-ABCD-5678")  # False
 
 extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八まで")
-# [NormalizedPhoneNumber(national='03-5253-8111', ...), NormalizedPhoneNumber(national='090-1234-5678', ...)]
+# [JapanPhoneNumber(national='03-5253-8111', ...), JapanPhoneNumber(national='090-1234-5678', ...)]
 ```
 
 - `normalize` reads one value written the way people write numbers in Japan: full-width digits, kanji digits, brackets, `+81`, labels such as `TEL:`, and extensions written with `内線`. It returns `None` for anything invalid or unsupported, and never repairs malformed input such as `090--1234-5678`.

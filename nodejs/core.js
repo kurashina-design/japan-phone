@@ -1,4 +1,4 @@
-// The platform-independent part of moshimoshi. index.js reads numbers.tsv and passes it here.
+// The platform-independent part of japan-phone. index.js reads numbers.tsv and passes it here.
 
 export function create(tsv) {
   const table = new Map();

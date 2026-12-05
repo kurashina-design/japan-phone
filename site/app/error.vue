@@ -12,7 +12,7 @@ useSeoMeta({ title: () => (props.error.statusCode === 404 ? t('notFound') : Stri
   <UApp>
     <UError
       :error="{ statusCode: error.statusCode, statusMessage: error.statusCode === 404 ? t('notFound') : error.statusMessage }"
-      :clear="{ label: 'moshimoshi', to: localePath('/') }"
+      :clear="{ label: 'japan-phone', to: localePath('/') }"
     />
   </UApp>
 </template>

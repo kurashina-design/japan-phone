@@ -1,5 +1,5 @@
 {
-  "name": "@kurashina-design/moshimoshi",
+  "name": "@kurashina-design/japan-phone",
   "version": "0.1.0",
   "description": "Normalize Japanese phone numbers offline, in Node.js and browsers",
   "license": "MIT",

@@ -1,4 +1,4 @@
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # An SMS sign-in form accepts voice mobile numbers only.
 for value in ["090-1234-5678", "070-1000-0000", "03-5253-8111", "050-1234-5678", "0120-123-456"]:

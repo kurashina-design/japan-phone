@@ -1,4 +1,4 @@
-# moshimoshi
+# japan-phone
 
 [日本語](README.ja.md)
 
@@ -14,7 +14,7 @@ Japanese phone numbers, made simple. An offline library by Kurashina Design that
 ## Usage
 
 ```js
-import { normalize, isValid, extract } from "@kurashina-design/moshimoshi";
+import { normalize, isValid, extract } from "@kurashina-design/japan-phone";
 
 normalize("〇九〇－一二三四－五六七八");
 // { national: "090-1234-5678", digits: "09012345678",
@@ -27,13 +27,13 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 The npm package is plain functions with no framework dependency. In Vue, React, or any other UI framework, call `normalize` where you derive a value from the input, such as Vue's `computed`. The table is bundled as a JavaScript module, about 14 KB gzipped.
 
-For Java, use `jp.kurashina.moshimoshi.PhoneNumbers.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:moshimoshi:0.1.0`). In Java, `getType()` returns the `PhoneNumberType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, install `japan-phone` from PyPI (the name `moshimoshi` is taken by another project) and use `moshimoshi.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
+For Java, use `jp.kurashina.japanphone.JapanPhone.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:japan-phone:0.1.0`). In Java, `getType()` returns the `JapanPhoneType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, use `japan_phone.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
 
 ## Compared with libphonenumber
 
-Google's [libphonenumber](https://github.com/google/libphonenumber) is a widely used library for numbers of many countries. It formats Japanese numbers the same way as moshimoshi. The differences are which numbers it accepts as valid and how it handles Japanese input.
+Google's [libphonenumber](https://github.com/google/libphonenumber) is a widely used library for numbers of many countries. It formats Japanese numbers the same way as japan-phone. The differences are which numbers it accepts as valid and how it handles Japanese input.
 
-| Input | moshimoshi | libphonenumber |
+| Input | japan-phone | libphonenumber |
 |---|---|---|
 | `03-1234-5678` | Invalid | Valid |
 | `090--1234-5678` | Invalid | Valid |
@@ -45,9 +45,9 @@ Checked in December 2026 with libphonenumber 9.0.45 for Java and libphonenumber-
 
 libphonenumber can also find numbers in text (`findNumbers`). In most of our examples it found the same numbers as `extract`. The main differences are two: `extract` also finds numbers written in kanji digits, and it skips numbers that do not fit the numbering plan or the MIC tables, such as `03-1234-5678` and `092-123-4567`. Where one number ends and the next begins can also differ, for example for a number written twice in a row or a misgrouped number, depending on the input and the `findNumbers` settings.
 
-- Use moshimoshi for strict validation of Japanese numbers, and libphonenumber when you also handle numbers from other countries.
+- Use japan-phone for strict validation of Japanese numbers, and libphonenumber when you also handle numbers from other countries.
 - To use both, pass the `international` value (E.164, `+81…`).
-- moshimoshi has a narrower scope. It does not handle 020 (data transmission mobile), 0990, short codes, or numbers from other countries.
+- japan-phone has a narrower scope. It does not handle 020 (data transmission mobile), 0990, short codes, or numbers from other countries.
 
 ## Scope
 

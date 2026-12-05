@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // Lines copied from web pages and email signatures.
 const input = ref([

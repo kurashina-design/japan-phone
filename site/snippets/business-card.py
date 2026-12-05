@@ -1,4 +1,4 @@
-from moshimoshi import extract
+from japan_phone import extract
 
 # Text read from a business card printed in vertical writing, with kanji digits.
 card = """株式会社サンプル 営業部

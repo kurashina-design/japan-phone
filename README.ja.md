@@ -1,4 +1,4 @@
-# moshimoshi
+# japan-phone
 
 [English](README.md)
 
@@ -20,7 +20,7 @@ Java 8 以上、Node.js 22 以上、Python 3.11 以上。npm パッケージは�
 Node.js（ESM）
 
 ```js
-import { normalize, isValid, extract } from "@kurashina-design/moshimoshi";
+import { normalize, isValid, extract } from "@kurashina-design/japan-phone";
 
 normalize("〇九〇－一二三四－五六七八");
 // { national: "090-1234-5678", digits: "09012345678",
@@ -33,10 +33,10 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 npm パッケージは、フレームワークに依存しない普通の関数です。Vue や React などでは、Vue の `computed` のように、入力から値を計算する場所で `normalize` を呼びます。番号表は JavaScript のモジュールとして入っていて、圧縮後（gzip）で約 14 KB です。
 
-Python（PyPI でのパッケージ名は `japan-phone`。`moshimoshi` は別のプロジェクトが使っているため。読み込みは `import moshimoshi`）
+Python
 
 ```python
-from moshimoshi import extract, is_valid, normalize
+from japan_phone import extract, is_valid, normalize
 
 number = normalize("〇九〇－一二三四－五六七八")
 if number is not None:
@@ -46,27 +46,27 @@ for number in extract("お問い合わせは090-1234-5678まで"):
     print(number.national)
 ```
 
-Java（Maven 座標 `jp.kurashina:moshimoshi:0.1.0`）
+Java（Maven 座標 `jp.kurashina:japan-phone:0.1.0`）
 
 ```java
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 
-PhoneNumbers.normalize("〇九〇－一二三四－五六七八")
+JapanPhone.normalize("〇九〇－一二三四－五六七八")
     .ifPresent(number -> System.out.println(number.getNational()));
 
-for (NormalizedPhoneNumber number : PhoneNumbers.extract("お問い合わせは090-1234-5678まで")) {
+for (JapanPhoneNumber number : JapanPhone.extract("お問い合わせは090-1234-5678まで")) {
     System.out.println(number.getNational());
 }
 ```
 
-Java の `getType()` は enum の `PhoneNumberType` を返します。`toString()` は、ほかの言語と同じ `fixed_line` などの文字列です。
+Java の `getType()` は enum の `JapanPhoneType` を返します。`toString()` は、ほかの言語と同じ `fixed_line` などの文字列です。
 
 ## libphonenumber との使い分け
 
-Google の [libphonenumber](https://github.com/google/libphonenumber) は、世界各国の番号を扱う、広く使われているライブラリです。日本の番号の区切り方は、moshimoshi と同じ結果になります。違いは、妥当と判定する範囲と、日本語の入力の扱いです。
+Google の [libphonenumber](https://github.com/google/libphonenumber) は、世界各国の番号を扱う、広く使われているライブラリです。日本の番号の区切り方は、japan-phone と同じ結果になります。違いは、妥当と判定する範囲と、日本語の入力の扱いです。
 
-| 入力 | moshimoshi | libphonenumber |
+| 入力 | japan-phone | libphonenumber |
 |---|---|---|
 | `03-1234-5678` | 不正 | 妥当 |
 | `090--1234-5678` | 不正 | 妥当 |
@@ -78,9 +78,9 @@ libphonenumber は、Java 版 9.0.45 と libphonenumber-js 1.13.18 で、2026年
 
 文章から番号を拾う機能は、libphonenumber にもあります（`findNumbers`）。試した例の多くで、`extract` と同じ番号を拾いました。主な違いは2つです。`extract` は漢数字で書かれた番号も拾います。また、番号計画や総務省の表に合わない番号（`03-1234-5678`、`092-123-4567` など）は拾いません。このほか、同じ番号が続けて書かれたときや、区切りを間違えた番号など、どこまでを1つの番号とみなすかも、入力や `findNumbers` の設定によって異なります。
 
-- 日本の番号を厳しく判定したい場合は moshimoshi が、海外の番号も扱う場合は libphonenumber が向いています。
+- 日本の番号を厳しく判定したい場合は japan-phone が、海外の番号も扱う場合は libphonenumber が向いています。
 - 両方を使う場合は、`international` の値（`+81…` の E.164 形式）で受け渡せます。
-- moshimoshi は対応範囲を絞っています。020（データ伝送携帯）、0990、短い番号、海外の番号は扱いません。
+- japan-phone は対応範囲を絞っています。020（データ伝送携帯）、0990、短い番号、海外の番号は扱いません。
 
 ## 判定と整形
 

@@ -1,5 +1,5 @@
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -10,7 +10,7 @@ String[] numbers = {
 
 Map<String, Integer> counts = new TreeMap<>();
 for (String input : numbers) {
-  String type = PhoneNumbers.normalize(input).map(number -> number.getType().getValue()).orElse("invalid");
+  String type = JapanPhone.normalize(input).map(number -> number.getType().getValue()).orElse("invalid");
   counts.put(type, counts.getOrDefault(type, 0) + 1);
 }
 for (Map.Entry<String, Integer> count : counts.entrySet()) {

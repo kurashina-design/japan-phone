@@ -1,4 +1,4 @@
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # A customer list where the same numbers were typed in different ways.
 entries = ["03-5253-8111", "０３－５２５３－８１１１", "(03)5253-8111", "+81-3-5253-8111", "090-1234-5678", "09012345678"]

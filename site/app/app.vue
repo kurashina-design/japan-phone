@@ -8,13 +8,13 @@ const route = useRoute()
 const head = useLocaleHead()
 
 const otherLocale = computed(() => (locale.value === 'ja' ? 'en' : 'ja'))
-const repository = 'https://github.com/kurashina-design/moshimoshi'
+const repository = 'https://github.com/kurashina-design/japan-phone'
 
 useHead(() => ({
   htmlAttrs: { lang: head.value.htmlAttrs?.lang },
   link: head.value.link,
   meta: head.value.meta,
-  titleTemplate: (title?: string) => (title && title !== 'moshimoshi' ? `${title} · moshimoshi` : 'moshimoshi'),
+  titleTemplate: (title?: string) => (title && title !== 'japan-phone' ? `${title} · japan-phone` : 'japan-phone'),
 }))
 
 const items = computed(() => [
@@ -31,7 +31,7 @@ const { docsNavigation, examplesNavigation } = await useSiteNavigation()
       <template #title>
         <span class="flex items-center gap-2">
           <AppLogo class="size-6" />
-          <span>moshimoshi</span>
+          <span>japan-phone</span>
         </span>
       </template>
 

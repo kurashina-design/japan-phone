@@ -18,7 +18,7 @@ uses: [extract, digits]
 ::code-group
 
 ```js [Node.js]
-import { extract } from "@kurashina-design/moshimoshi";
+import { extract } from "@kurashina-design/japan-phone";
 
 // The contact section of a company page. The same number appears twice in different notations.
 const page = `本社 TEL 03-5253-8111 / FAX 03-5253-8112
@@ -31,7 +31,7 @@ for (const number of unique.values()) console.log(number.national);
 ```
 
 ```python [Python]
-from moshimoshi import extract
+from japan_phone import extract
 
 # The contact section of a company page. The same number appears twice in different notations.
 page = """本社 TEL 03-5253-8111 / FAX 03-5253-8112
@@ -44,8 +44,8 @@ for number in unique.values():
 ```
 
 ```java [Java]
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhone;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -54,9 +54,9 @@ String page = "本社 TEL 03-5253-8111 / FAX 03-5253-8112\n"
     + "From overseas: +81-3-5253-8111\n"
     + "福岡支店 TEL 092-513-5612";
 
-Map<String, NormalizedPhoneNumber> unique = new LinkedHashMap<>();
-for (NormalizedPhoneNumber number : PhoneNumbers.extract(page)) unique.put(number.getDigits(), number);
-for (NormalizedPhoneNumber number : unique.values()) System.out.println(number.getNational());
+Map<String, JapanPhoneNumber> unique = new LinkedHashMap<>();
+for (JapanPhoneNumber number : JapanPhone.extract(page)) unique.put(number.getDigits(), number);
+for (JapanPhoneNumber number : unique.values()) System.out.println(number.getNational());
 ```
 
 ::

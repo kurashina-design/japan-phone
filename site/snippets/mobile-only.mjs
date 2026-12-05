@@ -1,4 +1,4 @@
-import { normalize } from "@kurashina-design/moshimoshi";
+import { normalize } from "@kurashina-design/japan-phone";
 
 // An SMS sign-in form accepts voice mobile numbers only.
 for (const input of ["090-1234-5678", "070-1000-0000", "03-5253-8111", "050-1234-5678", "0120-123-456"]) {

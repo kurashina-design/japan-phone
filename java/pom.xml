@@ -2,9 +2,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <groupId>jp.kurashina</groupId>
-  <artifactId>moshimoshi</artifactId>
+  <artifactId>japan-phone</artifactId>
   <version>0.1.0</version>
-  <name>moshimoshi</name>
+  <name>japan-phone</name>
   <description>Normalize Japanese phone numbers offline</description>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>

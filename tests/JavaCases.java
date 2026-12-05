@@ -1,6 +1,6 @@
-import jp.kurashina.moshimoshi.NormalizedPhoneNumber;
-import jp.kurashina.moshimoshi.PhoneNumberType;
-import jp.kurashina.moshimoshi.PhoneNumbers;
+import jp.kurashina.japanphone.JapanPhoneNumber;
+import jp.kurashina.japanphone.JapanPhoneType;
+import jp.kurashina.japanphone.JapanPhone;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -18,12 +18,12 @@ public final class JavaCases {
             String[] fields = line.split("\t");
             String input = fields[0].equals("-") ? null
                 : new String(Base64.getDecoder().decode(fields[0]), StandardCharsets.UTF_8);
-            Optional<NormalizedPhoneNumber> result = PhoneNumbers.normalize(input);
-            if (result.isPresent() != fields[1].equals("1") || PhoneNumbers.isValid(input) != result.isPresent()) {
+            Optional<JapanPhoneNumber> result = JapanPhone.normalize(input);
+            if (result.isPresent() != fields[1].equals("1") || JapanPhone.isValid(input) != result.isPresent()) {
                 throw new AssertionError("Unexpected validity for " + input);
             }
             if (result.isPresent()) {
-                NormalizedPhoneNumber value = result.get();
+                JapanPhoneNumber value = result.get();
                 if (!value.getNational().equals(fields[2])
                     || !value.getDigits().equals(fields[3])
                     || !value.getInternational().orElse("-").equals(fields[4])
@@ -40,9 +40,9 @@ public final class JavaCases {
             String[] fields = line.split("\t");
             String input = fields[0].equals("-") ? null
                 : new String(Base64.getDecoder().decode(fields[0]), StandardCharsets.UTF_8);
-            List<NormalizedPhoneNumber> results = PhoneNumbers.extract(input);
+            List<JapanPhoneNumber> results = JapanPhone.extract(input);
             StringBuilder actual = new StringBuilder();
-            for (NormalizedPhoneNumber value : results) {
+            for (JapanPhoneNumber value : results) {
                 if (actual.length() > 0) actual.append(';');
                 actual.append(value.getNational()).append(',').append(value.getDigits()).append(',')
                     .append(value.getInternational().orElse("-")).append(',').append(value.getType().getValue());
@@ -56,18 +56,18 @@ public final class JavaCases {
         System.out.println("Java: " + extracted + " extract cases passed");
 
         // Results compare by value, print their fields, and expose the type as an enum.
-        NormalizedPhoneNumber a = PhoneNumbers.normalize("03-5253-8111").get();
-        NormalizedPhoneNumber b = PhoneNumbers.normalize("０３（５２５３）８１１１").get();
-        NormalizedPhoneNumber c = PhoneNumbers.normalize("0120-123-456").get();
+        JapanPhoneNumber a = JapanPhone.normalize("03-5253-8111").get();
+        JapanPhoneNumber b = JapanPhone.normalize("０３（５２５３）８１１１").get();
+        JapanPhoneNumber c = JapanPhone.normalize("0120-123-456").get();
         if (!a.equals(b) || a.hashCode() != b.hashCode() || a.equals(c) || c.equals(a) || a.equals(null)) {
             throw new AssertionError("Unexpected equality");
         }
-        if (!a.toString().equals("NormalizedPhoneNumber{national=03-5253-8111, digits=0352538111, international=+81352538111, type=fixed_line}")
-            || !c.toString().equals("NormalizedPhoneNumber{national=0120-123-456, digits=0120123456, international=null, type=toll_free}")) {
+        if (!a.toString().equals("JapanPhoneNumber{national=03-5253-8111, digits=0352538111, international=+81352538111, type=fixed_line}")
+            || !c.toString().equals("JapanPhoneNumber{national=0120-123-456, digits=0120123456, international=null, type=toll_free}")) {
             throw new AssertionError("Unexpected toString: " + a + " / " + c);
         }
-        if (a.getType() != PhoneNumberType.FIXED_LINE || c.getType() != PhoneNumberType.TOLL_FREE
-            || PhoneNumbers.normalize("090-1234-5678").get().getType() != PhoneNumberType.MOBILE) {
+        if (a.getType() != JapanPhoneType.FIXED_LINE || c.getType() != JapanPhoneType.TOLL_FREE
+            || JapanPhone.normalize("090-1234-5678").get().getType() != JapanPhoneType.MOBILE) {
             throw new AssertionError("Unexpected type");
         }
         System.out.println("Java: value methods passed");

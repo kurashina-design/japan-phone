@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from importlib.resources import files
 import re
 
-__all__ = ["NormalizedPhoneNumber", "normalize", "is_valid", "extract"]
+__all__ = ["JapanPhoneNumber", "normalize", "is_valid", "extract"]
 
 
 @dataclass(frozen=True)
-class NormalizedPhoneNumber:
+class JapanPhoneNumber:
     national: str
     digits: str
     international: str | None
@@ -32,7 +32,7 @@ _SYNTAX = re.compile(r"\+?(?:[0-9]+(?:(?: *- *| +)[0-9]+)*(?: *-? *\([0-9]+\)(?:
 _SEPARATORS = str.maketrans("", "", " ()-")
 
 
-def normalize(value: str | None) -> NormalizedPhoneNumber | None:
+def normalize(value: str | None) -> JapanPhoneNumber | None:
     if not isinstance(value, str) or len(value) > 128 or any(char in value for char in "\r\n\t\u2028\u2029"):
         return None
     value = value.translate(_TRANSLATE).strip(" ")
@@ -70,7 +70,7 @@ def _lookup(digits, international_input):
         for size in sizes:
             parts.append(digits[offset:offset + size])
             offset += size
-        return NormalizedPhoneNumber(
+        return JapanPhoneNumber(
             "-".join(parts), digits, "+81" + digits[1:] if international else None, kind
         )
     return None
@@ -108,7 +108,7 @@ def _after_plus(value, start):
     return k > 0 and value[k - 1] in "+＋"
 
 
-def extract(value: str | None) -> list[NormalizedPhoneNumber]:
+def extract(value: str | None) -> list[JapanPhoneNumber]:
     if not isinstance(value, str):
         return []
     # A group is a run of digits. Decimal digits of other scripts belong to the run but make

@@ -1,4 +1,4 @@
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Store only the digits, and add the hyphens when you show the number.
 # The groups come from the numbering table: you cannot place them by counting digits.

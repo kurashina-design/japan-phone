@@ -1,4 +1,4 @@
-from moshimoshi import normalize
+from japan_phone import normalize
 
 
 # A tel: link dials the same number from inside and outside Japan when it is in international form.

@@ -17,9 +17,11 @@ def verify(path):
                 with archive.extractfile("package/" + name) as member:
                     assert member.read() == (ROOT / "nodejs" / name).read_bytes(), name
     else:
+        # The JAR keeps the data in japan-phone/, the wheel in the japan_phone package.
+        folder = "japan-phone/" if path.name.endswith(".jar") else "japan_phone/"
         with zipfile.ZipFile(path) as archive:
             for name in EXPECTED:
-                assert archive.read("moshimoshi/" + name) == (ROOT / "nodejs" / name).read_bytes(), name
+                assert archive.read(folder + name) == (ROOT / "nodejs" / name).read_bytes(), name
     print(f"{path.name}: {path.stat().st_size:,} bytes, all bundled data verified")
 
 

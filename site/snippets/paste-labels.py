@@ -1,4 +1,4 @@
-from moshimoshi import normalize
+from japan_phone import normalize
 
 # Lines copied from web pages and email signatures.
 pasted = [
