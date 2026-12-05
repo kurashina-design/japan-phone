@@ -8,7 +8,7 @@
   },
   "hero": {
     "badge": "Kurashina Design · MIT License",
-    "title": "日本の電話番号を、総務省の表どおりに",
+    "title": "日本の\u200b電話番号を、\u200b総務省の\u200b表どおりに",
     "description": "総務省の番号計画と市内局番の表だけを根拠に、日本の電話番号を判定し、整形し、文章から拾います。Node.js・Python・Java が、オフラインで同じ結果を返します。",
     "examples": "使用例を見る",
     "start": "はじめる",

@@ -104,6 +104,7 @@ const comparison = computed(() => [
           { label: t('hero.start'), to: localePath('/docs/getting-started'), color: 'neutral', variant: 'subtle', size: 'xl' },
         ]"
         orientation="horizontal"
+        :ui="{ title: 'break-keep' }"
       >
         <template #headline>
           <UBadge
