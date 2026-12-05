@@ -2,6 +2,12 @@
 
 Validate, format, and find Japanese phone numbers offline, using only the numbering plan and the fixed-line assignment tables published by the Ministry of Internal Affairs and Communications (MIC). For Python 3.11+. No runtime dependencies.
 
+```sh
+pip install japan-phone
+```
+
+The package is named `japan-phone` on PyPI and is imported as `moshimoshi`, the name of the library in all its languages.
+
 ```python
 from moshimoshi import normalize, is_valid, extract
 

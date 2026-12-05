@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "moshimoshi"
+name = "japan-phone"
 version = "0.1.0"
 description = "Normalize Japanese phone numbers offline"
 readme = "README.md"

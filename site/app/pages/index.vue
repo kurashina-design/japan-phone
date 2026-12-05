@@ -47,7 +47,7 @@ extract("日中は090-1234-5678まで").length;      // 1`,
   {
     label: "Python",
     slot: "python",
-    code: `pip install moshimoshi
+    code: `pip install japan-phone
 
 from moshimoshi import extract, normalize
 normalize("〇三（五二五三）八一一一").national  # "03-5253-8111"

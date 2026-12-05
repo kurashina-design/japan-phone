@@ -33,7 +33,7 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 npm パッケージは、フレームワークに依存しない普通の関数です。Vue や React などでは、Vue の `computed` のように、入力から値を計算する場所で `normalize` を呼びます。番号表は JavaScript のモジュールとして入っていて、圧縮後（gzip）で約 14 KB です。
 
-Python
+Python（PyPI でのパッケージ名は `japan-phone`。`moshimoshi` は別のプロジェクトが使っているため。読み込みは `import moshimoshi`）
 
 ```python
 from moshimoshi import extract, is_valid, normalize

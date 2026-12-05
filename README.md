@@ -27,7 +27,7 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 The npm package is plain functions with no framework dependency. In Vue, React, or any other UI framework, call `normalize` where you derive a value from the input, such as Vue's `computed`. The table is bundled as a JavaScript module, about 14 KB gzipped.
 
-For Java, use `jp.kurashina.moshimoshi.PhoneNumbers.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:moshimoshi:0.1.0`). In Java, `getType()` returns the `PhoneNumberType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, use `moshimoshi.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
+For Java, use `jp.kurashina.moshimoshi.PhoneNumbers.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:moshimoshi:0.1.0`). In Java, `getType()` returns the `PhoneNumberType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, install `japan-phone` from PyPI (the name `moshimoshi` is taken by another project) and use `moshimoshi.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
 
 ## Compared with libphonenumber
 
