@@ -34,7 +34,7 @@ jobs:
       # The packages and the documents state one version; the release workflow also checks it against the tag.
       - run: python tests/check-version.py
       # Also builds the sources and javadoc JARs that Maven Central requires, without signing.
-      - run: mvn -B -ntp -f java/pom.xml -P release -Dgpg.skip package
+      - run: mvn -B -ntp -f java/pom.xml -P central-release -Dgpg.skip package
       - run: npm pack ./nodejs --pack-destination "$RUNNER_TEMP"
       - run: python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP" ./python
       - run: python tests/check-packages.py java/target/*.jar "$RUNNER_TEMP"/*.tgz "$RUNNER_TEMP"/*.whl

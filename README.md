@@ -61,7 +61,7 @@ See the [Japanese README](README.ja.md) for the exact input rules and build comm
 
 Run `python3 tests/check.py` for the shared fixtures in all three languages, and `python3 tests/crosscheck.py` to check every rule of the bundled table and compare the three languages on generated inputs from a fixed seed. `python3 tests/check-as-of.py` checks that the date and the source list quoted in this README and on the website match [the source metadata](data/sources.json). `python3 tests/check-version.py` checks that the three packages and the documents state the same version.
 
-Pushing a tag such as `v0.9.0` runs [the release workflow](.github/workflows/release.yml), which repeats the checks and, after approval, publishes to npm, PyPI, and Maven Central.
+PyPI (with TestPyPI for a trial) and npm from its second version are published by running [the release workflow](.github/workflows/release.yml) by hand from a version tag such as `v0.9.0`, after approval. Maven Central and the first npm version are published by hand (`mvn -P central-release clean deploy`, `npm publish --access public`).
 
 The website in `site/` is built with Nuxt: run `cd site && npm ci && npm run dev` and open http://localhost:4900. The examples in `site/snippets/` come in Node.js, Python, and Java. `python3 scripts/site_snippets.py check` runs them, compares their output, and checks that the pages are up to date; `write` updates the pages.
 

@@ -4,7 +4,7 @@
   "description": "Validate, format, and find Japanese phone numbers offline, in Node.js and browsers, using only the MIC numbering plan and assignment tables",
   "keywords": ["japan", "japanese", "phone", "phone-number", "telephone", "validation", "normalize", "e164"],
   "license": "MIT",
-  "author": "Kurashina Design",
+  "author": { "name": "Tomohiro Kaneda (Kurashina Design)", "email": "oss@kurashina.jp" },
   "homepage": "https://japan-phone.kurashina.jp/",
   "repository": { "type": "git", "url": "git+https://github.com/kurashina-design/japan-phone.git", "directory": "nodejs" },
   "bugs": { "url": "https://github.com/kurashina-design/japan-phone/issues" },

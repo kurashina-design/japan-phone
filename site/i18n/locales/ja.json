@@ -159,7 +159,7 @@
   },
   "footer": {
     "by": "開発",
-    "copyright": "© 2026 Kurashina Design · コード: MIT",
+    "copyright": "© 2026 Tomohiro Kaneda (Kurashina Design) · コード: MIT",
     "attribution": "出典: 総務省「電気通信番号計画」「電気通信番号指定状況」（Kurashina Design が japan-phone で加工）",
     "builtWith": "{nuxt}、{ui}、{content} で作成しています。"
   },

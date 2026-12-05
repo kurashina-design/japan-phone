@@ -15,7 +15,8 @@
   </licenses>
   <developers>
     <developer>
-      <name>Kurashina Design</name>
+      <name>Tomohiro Kaneda</name>
+      <email>oss@kurashina.jp</email>
       <organization>Kurashina Design</organization>
       <organizationUrl>https://github.com/kurashina-design</organizationUrl>
     </developer>
@@ -43,10 +44,11 @@
     </plugins>
   </build>
   <profiles>
-    <!-- mvn -P release deploy: the sources and javadoc JARs, signatures, and the upload that Maven Central requires.
-         Run by .github/workflows/release.yml. -->
+    <!-- mvn -P central-release clean deploy: the sources and javadoc JARs, signatures, and the upload that
+         Maven Central requires. Run by hand with the Portal token in ~/.m2/settings.xml (server "central") and
+         the signing key in gpg-agent. CI builds this profile with -Dgpg.skip and without deploying. -->
     <profile>
-      <id>release</id>
+      <id>central-release</id>
       <build>
         <plugins>
           <plugin>
@@ -83,12 +85,6 @@
                 <id>sign-artifacts</id>
                 <phase>verify</phase>
                 <goals><goal>sign</goal></goals>
-                <configuration>
-                  <gpgArguments>
-                    <arg>--pinentry-mode</arg>
-                    <arg>loopback</arg>
-                  </gpgArguments>
-                </configuration>
               </execution>
             </executions>
           </plugin>
@@ -101,6 +97,7 @@
               <publishingServerId>central</publishingServerId>
               <!-- Upload and validate, then stop: the deployment is published by hand on central.sonatype.com. -->
               <autoPublish>false</autoPublish>
+              <waitUntil>validated</waitUntil>
             </configuration>
           </plugin>
         </plugins>
