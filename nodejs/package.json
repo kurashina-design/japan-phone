@@ -5,7 +5,7 @@
   "keywords": ["japan", "japanese", "phone", "phone-number", "telephone", "validation", "normalize", "e164"],
   "license": "MIT",
   "author": "Kurashina Design",
-  "homepage": "https://github.com/kurashina-design/japan-phone#readme",
+  "homepage": "https://japan-phone.kurashina.jp/",
   "repository": { "type": "git", "url": "git+https://github.com/kurashina-design/japan-phone.git", "directory": "nodejs" },
   "bugs": { "url": "https://github.com/kurashina-design/japan-phone/issues" },
   "type": "module",

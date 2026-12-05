@@ -6,7 +6,7 @@
   <version>0.9.0</version>
   <name>japan-phone</name>
   <description>Validate, format, and find Japanese phone numbers offline, using only the MIC numbering plan and assignment tables</description>
-  <url>https://github.com/kurashina-design/japan-phone</url>
+  <url>https://japan-phone.kurashina.jp/</url>
   <licenses>
     <license>
       <name>MIT</name>

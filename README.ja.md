@@ -1,6 +1,6 @@
 # japan-phone
 
-[English](README.md)
+[English](README.md) · [Web サイト](https://japan-phone.kurashina.jp/ja/)
 
 日本の電話番号を、もっとシンプルに。総務省の番号計画と指定状況の表に基づいて、日本の電話番号を判定・整形するライブラリです。Java・Node.js・Python 向けで、オフラインで動きます。Kurashina Design が開発しています。
 

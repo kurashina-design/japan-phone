@@ -25,4 +25,6 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 The bundled data reflects the assignment status that the MIC page states as of November 1, 2026 (Reiwa 8). `sources.json` in this package records the URL, SHA-256, and date of each source file. The same library is available for Java and Node.js with the same results.
 
+Documentation and examples in Node.js, Python, and Java: https://japan-phone.kurashina.jp/
+
 MIT License. The numbering data is processed from MIC documents; see `NOTICE`.

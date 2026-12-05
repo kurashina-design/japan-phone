@@ -23,7 +23,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/kurashina-design/japan-phone"
+Homepage = "https://japan-phone.kurashina.jp/"
+Documentation = "https://japan-phone.kurashina.jp/docs/getting-started"
 Repository = "https://github.com/kurashina-design/japan-phone"
 Issues = "https://github.com/kurashina-design/japan-phone/issues"
 
