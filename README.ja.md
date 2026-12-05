@@ -46,7 +46,7 @@ for number in extract("お問い合わせは090-1234-5678まで"):
     print(number.national)
 ```
 
-Java（Maven 座標 `jp.kurashina:japan-phone:0.1.0`）
+Java（Maven 座標 `jp.kurashina:japan-phone:0.9.0`）
 
 ```java
 import jp.kurashina.japanphone.JapanPhoneNumber;
@@ -110,12 +110,15 @@ libphonenumber は、Java 版 9.0.45 と libphonenumber-js 1.13.18 で、2026年
 python3 tests/check.py
 python3 tests/crosscheck.py
 python3 tests/check-as-of.py
+python3 tests/check-version.py
 mvn -f java/pom.xml package
 npm pack ./nodejs
 python3 -m pip wheel --no-deps ./python
 ```
 
-`tests/check.py` は3言語で共通のテストを、`tests/crosscheck.py` は番号表の全規則の検査と、固定シードで生成した入力での3言語の結果の突き合わせを行います。`tests/check-as-of.py` は、README とサイトに書いた基準日や資料の一覧が、[出典メタデータ](data/sources.json) と一致するかを確かめます。
+`tests/check.py` は3言語で共通のテストを、`tests/crosscheck.py` は番号表の全規則の検査と、固定シードで生成した入力での3言語の結果の突き合わせを行います。`tests/check-as-of.py` は、README とサイトに書いた基準日や資料の一覧が、[出典メタデータ](data/sources.json) と一致するかを確かめます。`tests/check-version.py` は、3つのパッケージと README・サイトの版番号が同じかを確かめます。
+
+`v0.9.0` のようなタグを push すると、[公開用のワークフロー](.github/workflows/release.yml)が検査をやり直し、承認の後に npm、PyPI、Maven Central へ公開します。
 
 総務省の固定電話9表を加工し、市外局番の長さが同じ連続する接頭辞をまとめています。携帯・050・サービス番号の規則は、番号計画から [共通ルール](data/number-plan.json) に記録しています。資料別の基準日・URL・SHA-256は [出典メタデータ](data/sources.json)、利用条件は [NOTICE](NOTICE) を参照してください。
 

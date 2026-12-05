@@ -3,9 +3,32 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>jp.kurashina</groupId>
   <artifactId>japan-phone</artifactId>
-  <version>0.1.0</version>
+  <version>0.9.0</version>
   <name>japan-phone</name>
-  <description>Normalize Japanese phone numbers offline</description>
+  <description>Validate, format, and find Japanese phone numbers offline, using only the MIC numbering plan and assignment tables</description>
+  <url>https://github.com/kurashina-design/japan-phone</url>
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Kurashina Design</name>
+      <organization>Kurashina Design</organization>
+      <organizationUrl>https://github.com/kurashina-design</organizationUrl>
+    </developer>
+  </developers>
+  <scm>
+    <connection>scm:git:https://github.com/kurashina-design/japan-phone.git</connection>
+    <developerConnection>scm:git:https://github.com/kurashina-design/japan-phone.git</developerConnection>
+    <url>https://github.com/kurashina-design/japan-phone</url>
+  </scm>
+  <issueManagement>
+    <system>GitHub</system>
+    <url>https://github.com/kurashina-design/japan-phone/issues</url>
+  </issueManagement>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>8</maven.compiler.release>
@@ -19,5 +42,69 @@
       </plugin>
     </plugins>
   </build>
-  <licenses><license><name>MIT</name><url>https://opensource.org/license/mit</url></license></licenses>
+  <profiles>
+    <!-- mvn -P release deploy: the sources and javadoc JARs, signatures, and the upload that Maven Central requires.
+         Run by .github/workflows/release.yml. -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.4.0</version>
+            <executions>
+              <execution>
+                <id>attach-sources</id>
+                <goals><goal>jar-no-fork</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <configuration>
+              <release>8</release>
+            </configuration>
+            <executions>
+              <execution>
+                <id>attach-javadocs</id>
+                <goals><goal>jar</goal></goals>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <executions>
+              <execution>
+                <id>sign-artifacts</id>
+                <phase>verify</phase>
+                <goals><goal>sign</goal></goals>
+                <configuration>
+                  <gpgArguments>
+                    <arg>--pinentry-mode</arg>
+                    <arg>loopback</arg>
+                  </gpgArguments>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.12.0</version>
+            <extensions>true</extensions>
+            <configuration>
+              <publishingServerId>central</publishingServerId>
+              <!-- Upload and validate, then stop: the deployment is published by hand on central.sonatype.com. -->
+              <autoPublish>false</autoPublish>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

@@ -59,7 +59,7 @@ len(extract("日中は090-1234-5678まで"))        # 1`,
     code: `<dependency>
   <groupId>jp.kurashina</groupId>
   <artifactId>japan-phone</artifactId>
-  <version>0.1.0</version>
+  <version>0.9.0</version>
 </dependency>
 
 JapanPhone.normalize("〇三（五二五三）八一一一").get().getNational(); // "03-5253-8111"

@@ -27,7 +27,7 @@ extract("本社 03-5253-8111／携帯 〇九〇－一二三四－五六七八ま
 
 The npm package is plain functions with no framework dependency. In Vue, React, or any other UI framework, call `normalize` where you derive a value from the input, such as Vue's `computed`. The table is bundled as a JavaScript module, about 14 KB gzipped.
 
-For Java, use `jp.kurashina.japanphone.JapanPhone.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:japan-phone:0.1.0`). In Java, `getType()` returns the `JapanPhoneType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, use `japan_phone.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
+For Java, use `jp.kurashina.japanphone.JapanPhone.normalize`, `isValid`, and `extract` (Maven coordinates `jp.kurashina:japan-phone:0.9.0`). In Java, `getType()` returns the `JapanPhoneType` enum, whose `toString()` is the same string as in the other languages, such as `fixed_line`. For Python, use `japan_phone.normalize`, `is_valid`, and `extract`. Normalization returns an empty result for invalid or unsupported input. Extraction returns a list of results in the order found, or an empty list.
 
 ## Compared with libphonenumber
 
@@ -59,7 +59,9 @@ The supported types are fixed-line, voice mobile, 050 IP phone, toll-free (0120/
 
 See the [Japanese README](README.ja.md) for the exact input rules and build commands.
 
-Run `python3 tests/check.py` for the shared fixtures in all three languages, and `python3 tests/crosscheck.py` to check every rule of the bundled table and compare the three languages on generated inputs from a fixed seed. `python3 tests/check-as-of.py` checks that the date and the source list quoted in this README and on the website match [the source metadata](data/sources.json).
+Run `python3 tests/check.py` for the shared fixtures in all three languages, and `python3 tests/crosscheck.py` to check every rule of the bundled table and compare the three languages on generated inputs from a fixed seed. `python3 tests/check-as-of.py` checks that the date and the source list quoted in this README and on the website match [the source metadata](data/sources.json). `python3 tests/check-version.py` checks that the three packages and the documents state the same version.
+
+Pushing a tag such as `v0.9.0` runs [the release workflow](.github/workflows/release.yml), which repeats the checks and, after approval, publishes to npm, PyPI, and Maven Central.
 
 The website in `site/` is built with Nuxt: run `cd site && npm ci && npm run dev` and open http://localhost:4900. The examples in `site/snippets/` come in Node.js, Python, and Java. `python3 scripts/site_snippets.py check` runs them, compares their output, and checks that the pages are up to date; `write` updates the pages.
 
