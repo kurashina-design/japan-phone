@@ -57,7 +57,26 @@ export function create(tsv) {
   const looseDigits = "0123456789０１２３４５６７８９〇一二三四五六七八九";
   const looseSeparators = " -().　－‐‑−ー―–—（）．";
 
-  const decimal = /^\p{Nd}$/u;
+  // The zero of every set of decimal digits (Unicode category Nd) in Unicode 18.0. Each set is the
+  // ten code points from its zero. The list is fixed here, not taken from the runtime, so that every
+  // language and runtime version treats the same characters as digits.
+  const decimalZeros = [
+    0x30, 0x660, 0x6f0, 0x7c0, 0x966, 0x9e6, 0xa66, 0xae6, 0xb66, 0xbe6, 0xc66, 0xce6, 0xd66, 0xde6,
+    0xe50, 0xed0, 0xf20, 0x1040, 0x1090, 0x17e0, 0x1810, 0x1946, 0x19d0, 0x1a80, 0x1a90, 0x1b50,
+    0x1bb0, 0x1c40, 0x1c50, 0xa620, 0xa8d0, 0xa900, 0xa9d0, 0xa9f0, 0xaa50, 0xabf0, 0xff10, 0x104a0,
+    0x10d30, 0x10d40, 0x11066, 0x110f0, 0x11136, 0x111d0, 0x112f0, 0x11450, 0x114d0, 0x11650,
+    0x116c0, 0x116d0, 0x116da, 0x11730, 0x118e0, 0x11950, 0x11bf0, 0x11c50, 0x11d50, 0x11da0,
+    0x11de0, 0x11f50, 0x16130, 0x16a60, 0x16ac0, 0x16b50, 0x16d70, 0x1ccf0, 0x1d7ce, 0x1d7d8,
+    0x1d7e2, 0x1d7ec, 0x1d7f6, 0x1e140, 0x1e2f0, 0x1e4f0, 0x1e5f1, 0x1e950, 0x1fbf0
+  ];
+  const decimals = new Set(decimalZeros.flatMap(zero => Array.from({ length: 10 }, (_, offset) => String.fromCodePoint(zero + offset))));
+
+  // Whether a "+" comes before start, with at most three separators in between.
+  function afterPlus(input, start) {
+    let k = start;
+    while (k > 0 && start - k < 3 && looseSeparators.includes(input[k - 1])) k--;
+    return k > 0 && "+＋".includes(input[k - 1]);
+  }
 
   function extract(input) {
     if (typeof input !== "string") return [];
@@ -65,7 +84,7 @@ export function create(tsv) {
     // it unusable, so a number is never cut out of a longer run of digits.
     const groups = [];
     let gapStart = 0;
-    const isDigit = char => looseDigits.includes(char) || decimal.test(char);
+    const isDigit = char => looseDigits.includes(char) || decimals.has(char);
     for (let i = 0; i < input.length;) {
       const char = String.fromCodePoint(input.codePointAt(i));
       if (!isDigit(char)) { i += char.length; continue; }
@@ -81,7 +100,7 @@ export function create(tsv) {
       }
       const gap = input.slice(gapStart, start);
       const joined = groups.length > 0 && gap.length <= 3 && [...gap].every(c => looseSeparators.includes(c));
-      groups.push({ digits: digitsOfGroup, joined, plus: start > 0 && "+＋".includes(input[start - 1]), usable });
+      groups.push({ digits: digitsOfGroup, joined, plus: afterPlus(input, start), usable });
       gapStart = i;
     }
 

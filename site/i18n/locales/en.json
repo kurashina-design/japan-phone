@@ -97,7 +97,7 @@
       "validate-input": {
         "label": "Phone number",
         "help": "Try 090--1234-5678 or 03-1234-5678.",
-        "error": "Enter a phone number that exists in Japan.",
+        "error": "Check the phone number. Include the area code.",
         "saved": "Saved as {number}"
       },
       "paste-labels": {

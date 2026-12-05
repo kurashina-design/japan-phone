@@ -12,7 +12,7 @@ uses: [extract]
 `extract` searches free text and returns one result per number, in the order found. Each result has the same fields as `normalize`.
 
 - Any text may surround a number: Japanese words, punctuation, names, line breaks.
-- Digit strings that are not a phone number in use, such as dates or order numbers, are not returned.
+- Digit strings that do not fit the numbering plan or the MIC tables, such as dates, are not returned. Other digit strings, such as order numbers, are returned when they have the length of a phone number and happen to fall in a valid block.
 - The same number written twice is returned twice. See the company page example to remove duplicates.
 
 ## In each language

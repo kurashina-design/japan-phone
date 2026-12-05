@@ -9,7 +9,7 @@ uses: [normalize]
 
 ## How it works
 
-`normalize` returns the number with its hyphens, or an empty result when the input is not a phone number in use in Japan.
+`normalize` returns the number with its hyphens, or an empty result when the input does not fit the numbering plan and the MIC tables.
 
 - Full-width digits and brackets are accepted, so users can type in either mode of their keyboard.
 - Broken input such as `090--1234-5678` is rejected instead of guessed. The form can then ask the user to check it.

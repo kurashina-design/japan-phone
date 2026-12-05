@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import random
 import subprocess
+import unicodedata
 import sys
 from tempfile import TemporaryDirectory
 
@@ -31,6 +32,9 @@ SUFFIXES = ["（代表）", "（代）", "（直通）", "（内線12）", "(内
 WORDS = ["お問い合わせは", "まで", "本社", "支店", "営業時間 9:00〜18:00", "〒100-8926", "2026-12-04",
          "2026年12月4日", "受付番号 12345678", "注文番号: 2026-1204-0001", "第3営業部", "内線 21-214",
          "No.12", "定価 1,980円", "ID 0312345678901", "abc", "\n", "、", "。", " ", "（", "）", "/"]
+# Decimal digits added after Unicode 15.1, which Python 3.13 does not know yet.
+NEW_DIGITS = [(0x10D40, 0x10D4A), (0x116D0, 0x116E4), (0x11BF0, 0x11BFA), (0x11DE0, 0x11DEA),
+                           (0x16130, 0x1613A), (0x16D70, 0x16D7A), (0x1CCF0, 0x1CCFA), (0x1E5F1, 0x1E5FB)]
 NOISE = list("0123456789０１２３４５６７８９〇一二三四五六七八九 -()+.　－‐‑−ー―–—（）．＋:：/ABCxyz漢字\n\t") + ["١", "٥", "۳", "७", "𝟎", "𝟗"]
 
 
@@ -89,6 +93,13 @@ def generated_inputs(rng, table, count):
     for prefix, length, kind, groups, international in table:
         digits = prefix + "".join(rng.choice("0123456789") for _ in range(length - len(prefix)))
         inputs.append(variants(rng, digits, groups, international))
+    # Every decimal digit, next to a number, inside it, and after a "+". The packages fix the digits
+    # of Unicode 18.0, so the result must not depend on the Unicode version of the runtime.
+    for code in range(0x110000):
+        char = chr(code)
+        if unicodedata.category(char) != "Nd" and not any(start <= code < end for start, end in NEW_DIGITS):
+            continue
+        inputs += [char + "09012345678", "090-1234-5678" + char, char + " 090-1234-5678", "+" + char + " 03-5253-8111"]
     for _ in range(count):
         prefix, length, kind, groups, international = rng.choice(table)
         digits = prefix + "".join(rng.choice("0123456789") for _ in range(length - len(prefix)))
