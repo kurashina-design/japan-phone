@@ -1,4 +1,4 @@
-"""Check that the README and the website quote the source metadata in data/sources.json.
+"""Check that the READMEs and the website quote the source metadata in data/sources.json.
 
 The README and the "Data and sources" pages state the MIC snapshot date, and the pages list each
 MIC file with its date, row count, and URL. scripts/update-data.py records all of these in
@@ -50,8 +50,9 @@ def main():
     # The snapshot date of the MIC page.
     for path in ("README.ja.md", "site/content/ja/docs/5.data-and-sources.md"):
         expect(path, r"(令和[0-9]+年[0-9]+月[0-9]+日)(?:\*\*)? ?時点", reiwa(day), minimum=2)
-    expect("README.md", r"as of ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}) \(Reiwa", english(day))
-    expect("README.md", r"\(Reiwa ([0-9]+)\)", str(day.year - 2018))
+    for path in ("README.md", "nodejs/README.md", "python/README.md"):
+        expect(path, r"as of ([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4}) \(Reiwa", english(day))
+        expect(path, r"\(Reiwa ([0-9]+)\)", str(day.year - 2018))
     expect("site/content/en/docs/5.data-and-sources.md", r"as of \*\*([A-Z][a-z]+ [0-9]{1,2}, [0-9]{4})\*\*", english(day))
 
     for language in ("ja", "en"):

@@ -77,6 +77,9 @@ def _lookup(digits, international_input):
 
 
 _LOOSE_DIGITS = "0123456789０１２３４５６７８９〇一二三四五六七八九"
+# A run longer than this can never be part of a number ("+81" and ten digits is the longest), so
+# only its first digits are kept. This keeps long runs of digits linear in time.
+_MAX_GROUP = 13
 _LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．"
 # The zero of every set of decimal digits (Unicode category Nd) in Unicode 18.0. Each set is the
 # ten code points from its zero. The list is fixed here, not taken from the runtime, so that every
@@ -121,10 +124,10 @@ def extract(value: str | None) -> list[NormalizedPhoneNumber]:
         digits = ""
         usable = True
         while i < len(value) and _is_digit(value[i]):
-            if value[i] in _LOOSE_DIGITS:
-                digits += str(_LOOSE_DIGITS.index(value[i]) % 10)
-            else:
+            if value[i] not in _LOOSE_DIGITS:
                 usable = False
+            elif len(digits) < _MAX_GROUP:
+                digits += str(_LOOSE_DIGITS.index(value[i]) % 10)
             i += 1
         gap = value[gap_start:start]
         joined = bool(groups) and len(gap) <= 3 and all(char in _LOOSE_SEPARATORS for char in gap)

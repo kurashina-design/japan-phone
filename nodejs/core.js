@@ -55,6 +55,9 @@ export function create(tsv) {
   }
 
   const looseDigits = "0123456789０１２３４５６７８９〇一二三四五六七八九";
+  // A run longer than this can never be part of a number ("+81" and ten digits is the longest), so
+  // only its first digits are kept. This keeps long runs of digits linear in time.
+  const maxGroup = 13;
   const looseSeparators = " -().　－‐‑−ー―–—（）．";
 
   // The zero of every set of decimal digits (Unicode category Nd) in Unicode 18.0. Each set is the
@@ -94,8 +97,8 @@ export function create(tsv) {
       while (i < input.length) {
         const next = String.fromCodePoint(input.codePointAt(i));
         if (!isDigit(next)) break;
-        if (looseDigits.includes(next)) digitsOfGroup += looseDigits.indexOf(next) % 10;
-        else usable = false;
+        if (!looseDigits.includes(next)) usable = false;
+        else if (digitsOfGroup.length < maxGroup) digitsOfGroup += looseDigits.indexOf(next) % 10;
         i += next.length;
       }
       const gap = input.slice(gapStart, start);

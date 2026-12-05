@@ -31,6 +31,9 @@ public final class PhoneNumbers {
     private static final Pattern COUNTRY_CODE = Pattern.compile("^\\+81[ -]*[1-9(]");
     private static final Pattern INTERNATIONAL_DIGITS = Pattern.compile("^\\+81[1-9]");
     private static final String LOOSE_DIGITS = "0123456789０１２３４５６７８９〇一二三四五六七八九";
+    // A run longer than this can never be part of a number ("+81" and ten digits is the longest), so
+    // only its first digits are kept. This keeps long runs of digits linear in time.
+    private static final int MAX_GROUP = 13;
     private static final String LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．";
     private static final Map<String, Rule> TABLE = loadTable();
 
@@ -100,8 +103,8 @@ public final class PhoneNumbers {
             boolean usable = true;
             while (i < text.length() && isDigit(codePoint = text.codePointAt(i))) {
                 int index = codePoint < 0x10000 ? LOOSE_DIGITS.indexOf(codePoint) : -1;
-                if (index >= 0) digits.append((char) ('0' + index % 10));
-                else usable = false;
+                if (index < 0) usable = false;
+                else if (digits.length() < MAX_GROUP) digits.append((char) ('0' + index % 10));
                 i += Character.charCount(codePoint);
             }
             boolean joined = !groupDigits.isEmpty() && start - gapStart <= 3;
