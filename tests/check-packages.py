@@ -26,4 +26,7 @@ def verify(path):
 
 
 for artifact in sys.argv[1:]:
+    # The javadoc JAR that Maven Central requires holds documentation only.
+    if artifact.endswith("-javadoc.jar"):
+        continue
     verify(Path(artifact))
