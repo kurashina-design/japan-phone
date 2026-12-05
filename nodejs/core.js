@@ -57,18 +57,31 @@ export function create(tsv) {
   const looseDigits = "0123456789０１２３４５６７８９〇一二三四五六七八九";
   const looseSeparators = " -().　－‐‑−ー―–—（）．";
 
+  const decimal = /^\p{Nd}$/u;
+
   function extract(input) {
     if (typeof input !== "string") return [];
+    // A group is a run of digits. Decimal digits of other scripts belong to the run but make
+    // it unusable, so a number is never cut out of a longer run of digits.
     const groups = [];
     let gapStart = 0;
+    const isDigit = char => looseDigits.includes(char) || decimal.test(char);
     for (let i = 0; i < input.length;) {
-      if (!looseDigits.includes(input[i])) { i++; continue; }
-      let digitsOfGroup = "";
+      const char = String.fromCodePoint(input.codePointAt(i));
+      if (!isDigit(char)) { i += char.length; continue; }
       const start = i;
-      while (i < input.length && looseDigits.includes(input[i])) digitsOfGroup += looseDigits.indexOf(input[i++]) % 10;
+      let digitsOfGroup = "";
+      let usable = true;
+      while (i < input.length) {
+        const next = String.fromCodePoint(input.codePointAt(i));
+        if (!isDigit(next)) break;
+        if (looseDigits.includes(next)) digitsOfGroup += looseDigits.indexOf(next) % 10;
+        else usable = false;
+        i += next.length;
+      }
       const gap = input.slice(gapStart, start);
-      const joined = groups.length > 0 && gap.length <= 3 && [...gap].every(char => looseSeparators.includes(char));
-      groups.push({ digits: digitsOfGroup, joined, plus: start > 0 && "+＋".includes(input[start - 1]) });
+      const joined = groups.length > 0 && gap.length <= 3 && [...gap].every(c => looseSeparators.includes(c));
+      groups.push({ digits: digitsOfGroup, joined, plus: start > 0 && "+＋".includes(input[start - 1]), usable });
       gapStart = i;
     }
 
@@ -76,19 +89,29 @@ export function create(tsv) {
     for (let i = 0; i < groups.length;) {
       let best = null;
       let end = i;
-      const international = groups[i].plus && groups[i].digits.startsWith("81");
-      let collected = international ? groups[i].digits.slice(2) : groups[i].digits;
-      for (let j = i; ; ) {
+      const { digits: first, plus, usable } = groups[i];
+      const international = plus && first.startsWith("81");
+      let collected = international ? first.slice(2) : first;
+      for (let j = i; usable && (international || !plus); ) {
         const candidate = international ? "0" + collected : collected;
         if (candidate.length > 11) break;
         if (candidate.length >= 10) {
           const result = lookup(candidate, international);
           if (result) { best = result; end = j; }
         }
-        if (++j >= groups.length || !groups[j].joined) break;
-        if (!(international && j === i + 1 && groups[i].digits === "81" && groups[j].digits === "0")) collected += groups[j].digits;
+        if (++j >= groups.length || !groups[j].joined || !groups[j].usable) break;
+        if (!(international && j === i + 1 && first === "81" && groups[j].digits === "0")) collected += groups[j].digits;
       }
-      if (best) { found.push(best); i = end + 1; } else i++;
+      if (best) {
+        found.push(best);
+        i = end + 1;
+      } else if (plus) {
+        // A number written with "+" that is not a Japanese number, such as +1 or +999: skip
+        // its digits, so no Japanese number is made from the rest of a foreign one.
+        for (i++; i < groups.length && groups[i].joined; i++);
+      } else {
+        i++;
+      }
     }
     return found;
   }

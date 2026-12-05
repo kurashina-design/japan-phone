@@ -81,26 +81,34 @@ public final class PhoneNumbers {
 
     public static List<NormalizedPhoneNumber> extract(String text) {
         if (text == null) return Collections.emptyList();
+        // A group is a run of digits. Decimal digits of other scripts belong to the run but make
+        // it unusable, so a number is never cut out of a longer run of digits.
         List<String> groupDigits = new ArrayList<>();
         List<Boolean> groupJoined = new ArrayList<>();
         List<Boolean> groupPlus = new ArrayList<>();
+        List<Boolean> groupUsable = new ArrayList<>();
         int gapStart = 0;
         for (int i = 0; i < text.length();) {
-            if (LOOSE_DIGITS.indexOf(text.charAt(i)) < 0) {
-                i++;
+            int codePoint = text.codePointAt(i);
+            if (!isDigit(codePoint)) {
+                i += Character.charCount(codePoint);
                 continue;
             }
             int start = i;
             StringBuilder digits = new StringBuilder();
-            while (i < text.length() && LOOSE_DIGITS.indexOf(text.charAt(i)) >= 0) {
-                digits.append((char) ('0' + LOOSE_DIGITS.indexOf(text.charAt(i)) % 10));
-                i++;
+            boolean usable = true;
+            while (i < text.length() && isDigit(codePoint = text.codePointAt(i))) {
+                int index = codePoint < 0x10000 ? LOOSE_DIGITS.indexOf(codePoint) : -1;
+                if (index >= 0) digits.append((char) ('0' + index % 10));
+                else usable = false;
+                i += Character.charCount(codePoint);
             }
             boolean joined = !groupDigits.isEmpty() && start - gapStart <= 3;
             for (int k = gapStart; joined && k < start; k++) joined = LOOSE_SEPARATORS.indexOf(text.charAt(k)) >= 0;
             groupDigits.add(digits.toString());
             groupJoined.add(joined);
             groupPlus.add(start > 0 && "+＋".indexOf(text.charAt(start - 1)) >= 0);
+            groupUsable.add(usable);
             gapStart = i;
         }
 
@@ -109,9 +117,10 @@ public final class PhoneNumbers {
             NormalizedPhoneNumber best = null;
             int end = i;
             String first = groupDigits.get(i);
-            boolean international = groupPlus.get(i) && first.startsWith("81");
+            boolean plus = groupPlus.get(i);
+            boolean international = plus && first.startsWith("81");
             StringBuilder collected = new StringBuilder(international ? first.substring(2) : first);
-            for (int j = i; ; ) {
+            for (int j = i; groupUsable.get(i) && (international || !plus); ) {
                 String candidate = international ? "0" + collected : collected.toString();
                 if (candidate.length() > 11) break;
                 if (candidate.length() >= 10) {
@@ -121,7 +130,7 @@ public final class PhoneNumbers {
                         end = j;
                     }
                 }
-                if (++j >= groupDigits.size() || !groupJoined.get(j)) break;
+                if (++j >= groupDigits.size() || !groupJoined.get(j) || !groupUsable.get(j)) break;
                 if (!(international && j == i + 1 && first.equals("81") && groupDigits.get(j).equals("0"))) {
                     collected.append(groupDigits.get(j));
                 }
@@ -129,11 +138,19 @@ public final class PhoneNumbers {
             if (best != null) {
                 found.add(best);
                 i = end + 1;
+            } else if (plus) {
+                // A number written with "+" that is not a Japanese number, such as +1 or +999: skip
+                // its digits, so no Japanese number is made from the rest of a foreign one.
+                for (i++; i < groupDigits.size() && groupJoined.get(i); i++);
             } else {
                 i++;
             }
         }
         return Collections.unmodifiableList(found);
+    }
+
+    private static boolean isDigit(int codePoint) {
+        return (codePoint < 0x10000 && LOOSE_DIGITS.indexOf(codePoint) >= 0) || Character.isDigit(codePoint);
     }
 
     public static boolean isValid(String input) {

@@ -83,21 +83,27 @@ _LOOSE_SEPARATORS = " -().　－‐‑−ー―–—（）．"
 def extract(value: str | None) -> list[NormalizedPhoneNumber]:
     if not isinstance(value, str):
         return []
+    # A group is a run of digits. Decimal digits of other scripts belong to the run but make
+    # it unusable, so a number is never cut out of a longer run of digits.
     groups = []
     gap_start = 0
     i = 0
     while i < len(value):
-        if value[i] not in _LOOSE_DIGITS:
+        if value[i] not in _LOOSE_DIGITS and not value[i].isdecimal():
             i += 1
             continue
         start = i
         digits = ""
-        while i < len(value) and value[i] in _LOOSE_DIGITS:
-            digits += str(_LOOSE_DIGITS.index(value[i]) % 10)
+        usable = True
+        while i < len(value) and (value[i] in _LOOSE_DIGITS or value[i].isdecimal()):
+            if value[i] in _LOOSE_DIGITS:
+                digits += str(_LOOSE_DIGITS.index(value[i]) % 10)
+            else:
+                usable = False
             i += 1
         gap = value[gap_start:start]
         joined = bool(groups) and len(gap) <= 3 and all(char in _LOOSE_SEPARATORS for char in gap)
-        groups.append((digits, joined, start > 0 and value[start - 1] in "+＋"))
+        groups.append((digits, joined, start > 0 and value[start - 1] in "+＋", usable))
         gap_start = i
 
     found = []
@@ -105,11 +111,11 @@ def extract(value: str | None) -> list[NormalizedPhoneNumber]:
     while i < len(groups):
         best = None
         end = i
-        first, _, plus = groups[i]
+        first, _, plus, usable = groups[i]
         international = plus and first.startswith("81")
         collected = first[2:] if international else first
         j = i
-        while True:
+        while usable and (international or not plus):
             candidate = "0" + collected if international else collected
             if len(candidate) > 11:
                 break
@@ -118,13 +124,19 @@ def extract(value: str | None) -> list[NormalizedPhoneNumber]:
                 if result is not None:
                     best, end = result, j
             j += 1
-            if j >= len(groups) or not groups[j][1]:
+            if j >= len(groups) or not groups[j][1] or not groups[j][3]:
                 break
             if not (international and j == i + 1 and first == "81" and groups[j][0] == "0"):
                 collected += groups[j][0]
         if best is not None:
             found.append(best)
             i = end + 1
+        elif plus:
+            # A number written with "+" that is not a Japanese number, such as +1 or +999: skip
+            # its digits, so no Japanese number is made from the rest of a foreign one.
+            i += 1
+            while i < len(groups) and groups[i][1]:
+                i += 1
         else:
             i += 1
     return found

@@ -29,8 +29,8 @@
   "features": {
     "title": "Why moshimoshi",
     "plan": {
-      "title": "Strict, by the numbering plan",
-      "description": "03-1234-5678 is invalid: a local exchange code never starts with 1. Blocks missing from the MIC tables are invalid too."
+      "title": "Strict, by the MIC documents",
+      "description": "03-1234-5678 is invalid: the MIC tables of local exchange codes have no such block."
     },
     "japanese": {
       "title": "Reads Japanese as written",

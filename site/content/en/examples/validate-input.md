@@ -13,7 +13,7 @@ uses: [normalize]
 
 - Full-width digits and brackets are accepted, so users can type in either mode of their keyboard.
 - Broken input such as `090--1234-5678` is rejected instead of guessed. The form can then ask the user to check it.
-- `03-1234-5678` is rejected too. A local exchange code never starts with `0` or `1` in the numbering plan.
+- `03-1234-5678` is rejected too. The MIC tables have no `03-1234` block.
 - Save `national` (or `digits`) so that every record uses the same notation.
 
 ## In each language
