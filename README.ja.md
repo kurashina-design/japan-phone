@@ -46,7 +46,7 @@ for number in extract("お問い合わせは090-1234-5678まで"):
     print(number.national)
 ```
 
-Java（Maven 座標 `jp.kurashina:japan-phone:0.9.0`）
+Java（Maven 座標 `jp.kurashina:japan-phone:1.0.0`）
 
 ```java
 import jp.kurashina.japanphone.JapanPhoneNumber;
@@ -118,7 +118,7 @@ python3 -m pip wheel --no-deps ./python
 
 `tests/check.py` は3言語で共通のテストを、`tests/crosscheck.py` は番号表の全規則の検査と、固定シードで生成した入力での3言語の結果の突き合わせを行います。`tests/check-as-of.py` は、README とサイトに書いた基準日や資料の一覧が、[出典メタデータ](data/sources.json) と一致するかを確かめます。`tests/check-version.py` は、3つのパッケージと README・サイトの版番号が同じかを確かめます。
 
-PyPI（と試し公開用の TestPyPI）と、2回目以降の版の npm へは、[公開用のワークフロー](.github/workflows/release.yml)を `v0.9.0` のような版のタグから手動で実行し、承認の後に公開します。Maven Central と、npm の最初の版は手元から公開します（`mvn -P central-release clean deploy`、`npm publish --access public`）。
+版ごとの変更は [変更履歴](CHANGELOG.ja.md) にあります。PyPI（と試し公開用の TestPyPI）と、2回目以降の版の npm へは、[公開用のワークフロー](.github/workflows/release.yml)を `v1.0.0` のような版のタグから手動で実行し、承認の後に公開します。Maven Central と、npm の最初の版は手元から公開します（`mvn -P central-release clean deploy`、`npm publish --access public`）。
 
 総務省の固定電話9表を加工し、市外局番の長さが同じ連続する接頭辞をまとめています。携帯・050・サービス番号の規則は、番号計画から [共通ルール](data/number-plan.json) に記録しています。資料別の基準日・URL・SHA-256は [出典メタデータ](data/sources.json)、利用条件は [NOTICE](NOTICE) を参照してください。
 

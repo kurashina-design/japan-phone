@@ -2,7 +2,7 @@
 
     python3 tests/check-version.py [VERSION]
 
-With VERSION (for example from a release tag such as v0.9.0), the version must also equal it.
+With VERSION (for example from a release tag such as v1.0.0), the version must also equal it.
 """
 
 import json

@@ -1,7 +1,7 @@
 name: Release
 
 # Publishes one registry per run. Start it from the Actions tab, choose the
-# release tag (for example v0.9.0) under "Use workflow from", and pick the
+# release tag (for example v1.0.0) under "Use workflow from", and pick the
 # target. Each target runs in a GitHub environment, so a required reviewer
 # must approve before anything is published. Maven Central is released by hand
 # (mvn -P central-release clean deploy), and the first npm version too.
