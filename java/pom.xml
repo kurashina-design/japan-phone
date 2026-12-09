@@ -5,7 +5,7 @@
   <artifactId>japan-phone</artifactId>
   <version>1.0.0</version>
   <name>japan-phone</name>
-  <description>Validate, format, and find Japanese phone numbers offline, using only the MIC numbering plan and assignment tables</description>
+  <description>Japanese phone number libraries for Java, Node.js, and Python: validate, format, and extract numbers using the official MIC numbering data / 総務省の番号計画と指定状況による、日本の電話番号の判定・整形・抽出ライブラリ（Java・Node.js・Python）</description>
   <url>https://japan-phone.kurashina.jp/</url>
   <licenses>
     <license>

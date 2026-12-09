@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "japan-phone"
 version = "1.0.0"
-description = "Validate, format, and find Japanese phone numbers offline, using only the MIC numbering plan and assignment tables"
+description = "Japanese phone number libraries for Java, Node.js, and Python: validate, format, and extract numbers using the official MIC numbering data / 総務省の番号計画と指定状況による、日本の電話番号の判定・整形・抽出ライブラリ（Java・Node.js・Python）"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
