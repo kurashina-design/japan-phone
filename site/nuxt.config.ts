@@ -69,7 +69,7 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ["/", "/ja"],
+      routes: ["/", "/ja", "/search/en.json", "/search/ja.json"],
       failOnError: true,
     },
   },
