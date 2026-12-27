@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="48" viewBox="0 0 96 48">
+  <!-- One tile of seigaiha, the wave pattern. Each row covers the lower half of the row above. -->
+  <defs>
+    <g id="s" stroke="#fff"><circle r="47.5"/><circle r="33.5"/><circle r="19.5"/></g>
+    <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="48">
+      <use href="#s" x="0" y="-48"/>
+      <use href="#s" x="96" y="-48"/>
+      <use href="#s" x="-48" y="-24"/>
+      <use href="#s" x="48" y="-24"/>
+      <use href="#s" x="144" y="-24"/>
+      <use href="#s" x="0" y="0"/>
+      <use href="#s" x="96" y="0"/>
+      <use href="#s" x="-48" y="24"/>
+      <use href="#s" x="48" y="24"/>
+      <use href="#s" x="144" y="24"/>
+      <use href="#s" x="0" y="48"/>
+      <use href="#s" x="96" y="48"/>
+      <use href="#s" x="-48" y="72"/>
+      <use href="#s" x="48" y="72"/>
+      <use href="#s" x="144" y="72"/>
+      <use href="#s" x="0" y="96"/>
+      <use href="#s" x="96" y="96"/>
+    </mask>
+  </defs>
+  <rect width="96" height="48" mask="url(#m)"/>
+</svg>

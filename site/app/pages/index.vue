@@ -93,7 +93,7 @@ const comparison = computed(() => [
   <div>
     <div class="relative overflow-hidden">
       <div
-        class="hero-grid pointer-events-none absolute inset-0 -z-10"
+        class="hero-waves pointer-events-none absolute inset-0 -z-10"
         aria-hidden="true"
       />
       <UPageHero
