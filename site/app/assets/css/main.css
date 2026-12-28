@@ -8,22 +8,21 @@
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
 }
 
-/* Dark mode uses deep greens drawn from the brand green instead of the neutral
-   palette. The primary color is one step lighter, to stay readable on them. */
+/* Dark mode uses the near-black background shared by the Kurashina Design
+   sites, instead of the neutral palette. */
 .dark {
-  --ui-bg: #15241d;
-  --ui-bg-muted: #1e3229;
-  --ui-bg-elevated: #1e3229;
-  --ui-bg-accented: #31493d;
-  --ui-border: #263c31;
-  --ui-border-muted: #31493d;
-  --ui-border-accented: #456b59;
-  --ui-text-dimmed: #7f978a;
-  --ui-text-muted: #9fb5a9;
-  --ui-text-toned: #c3d2c9;
-  --ui-text: #dde8e1;
-  --ui-text-inverted: #15241d;
-  --ui-primary: var(--ui-color-primary-300);
+  --ui-bg: #0d1117;
+  --ui-bg-muted: #181d25;
+  --ui-bg-elevated: #181d25;
+  --ui-bg-accented: #2b323c;
+  --ui-border: #1f262f;
+  --ui-border-muted: #2b323c;
+  --ui-border-accented: #454f5f;
+  --ui-text-dimmed: #89919c;
+  --ui-text-muted: #a8afba;
+  --ui-text-toned: #c9ced5;
+  --ui-text: #e1e5ea;
+  --ui-text-inverted: #0d1117;
 }
 
 :lang(ja) {
